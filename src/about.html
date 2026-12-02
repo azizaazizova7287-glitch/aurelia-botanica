@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biz haqimizda | AURELIA BOTANICA — Tarix, Sifat va Ingredientlar</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        beige: {
+                            50: '#FDFBF7',
+                            100: '#F7F3EB',
+                            200: '#EFE6D5',
+                            300: '#E2D2B5',
+                        },
+                        gold: {
+                            400: '#D4AF37',
+                            500: '#C5A059',
+                            600: '#A6823E',
+                        },
+                        charcoal: '#2C2A29',
+                        muted: '#6E6A67'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #2C2A29;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        h1, h2, h3, h4, .font-serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #C5A059 0%, #DFC07D 50%, #A6823E 100%);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-white">
+
+    <!-- Yuqori e'lonlar paneli -->
+    <div class="bg-charcoal text-beige-100 text-xs py-2.5 px-4 text-center tracking-widest uppercase">
+        O‘zbekiston bo‘ylab 500 000 so‘mdan yuqori xaridlarga bepul yetkazib berish | Har bir buyurtmaga 2 ta sinov namunasi sovg‘a!
+    </div>
+
+    <!-- Navigatsiya (Header) -->
+    <header class="sticky top-0 z-40 bg-beige-50/90 backdrop-blur-md border-b border-beige-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Mobil menyu tugmasi -->
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" class="text-charcoal hover:text-gold-500 focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Logotip -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="font-serif text-2xl sm:text-3xl tracking-[0.2em] font-semibold text-charcoal">
+                        AURELIA <span class="text-gold-500 font-normal">BOTANICA</span>
+                    </a>
+                </div>
+
+                <!-- Asosiy menyu -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-charcoal hover:text-gold-500 transition text-sm tracking-wider uppercase">Bosh sahifa</a>
+                    <a href="catalog.html" class="text-charcoal hover:text-gold-500 transition text-sm tracking-wider uppercase">Katalog</a>
+                    <a href="product.html" class="text-charcoal hover:text-gold-500 transition text-sm tracking-wider uppercase">Bestseller</a>
+                    <a href="about.html" class="text-gold-600 font-medium text-sm tracking-wider uppercase border-b border-gold-500 pb-1">Biz haqimizda</a>
+                    <a href="blog.html" class="text-charcoal hover:text-gold-500 transition text-sm tracking-wider uppercase">Blog va Aloqa</a>
+                </nav>
+
+                <!-- Savatcha -->
+                <div class="flex items-center space-x-5">
+                    <button onclick="toggleCart()" class="relative text-charcoal hover:text-gold-500 transition flex items-center space-x-1">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        <span id="cart-count" class="bg-gold-500 text-white text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobil menyu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-beige-50 border-b border-beige-200 px-4 pt-2 pb-6 space-y-3">
+            <a href="index.html" class="block py-2 text-charcoal text-sm uppercase tracking-wider">Bosh sahifa</a>
+            <a href="catalog.html" class="block py-2 text-charcoal text-sm uppercase tracking-wider">Katalog</a>
+            <a href="product.html" class="block py-2 text-charcoal text-sm uppercase tracking-wider">Bestseller</a>
+            <a href="about.html" class="block py-2 text-gold-600 font-medium text-sm uppercase tracking-wider">Biz haqimizda</a>
+            <a href="blog.html" class="block py-2 text-charcoal text-sm uppercase tracking-wider">Blog va Aloqa</a>
+        </div>
+    </header>
+
+    <!-- HERO BANNER -->
+    <section class="bg-beige-100 py-16 lg:py-24 border-b border-beige-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center">
+                <span class="text-gold-600 text-xs font-semibold tracking-[0.25em] uppercase">Brend Tarixi va Qadriyatlar</span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-semibold text-charcoal mt-3 mb-6 leading-tight">
+                    Markaziy Osiyo tabiatining saxiyligi va zamonaviy biotexnologiya
+                </h1>
+                <p class="text-muted text-base sm:text-lg font-light leading-relaxed">
+                    Aurelia Botanica — bu shunchaki kosmetika ishlab chiqaruvchi korxona emas, balki inson terisining tabiiy ekotizimiga hurmat bilan yondashuvchi ilmiy-tadqiqot laboratoriyasidir.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. KOMPANIYA TARIXI (TIMELINE VA BATAFSIL HIKOYA) -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-6 space-y-5 text-charcoal/90 text-base leading-relaxed font-light">
+                    <span class="text-gold-600 text-xs font-semibold tracking-[0.25em] uppercase">Bizning Yo‘limiz</span>
+                    <h2 class="text-3xl sm:text-4xl font-serif font-semibold text-charcoal">
+                        Kichik laboratoriya g‘oyasidan minglab mijozlar ishonchigacha
+                    </h2>
+                    <p>
+                        Aurelia Botanica tarixi 2021-yilning bahorida Toshkent shahrida kimyogar-texnolog Malika Karimova va dermatolog-kosmetolog Dr. Saida Alimovaning qo‘shma tadqiqotlaridan boshlangan. Ular o‘z amaliyotida O‘zbekistonning issiq, quyoshli va quruq iqlimida yashovchi ayollar hamda erkaklar terisi uchun mo‘ljallangan, ayni paytda tarkibida og‘ir neft mahsulotlari (mineral moylar), silikonlar va agressiv konservantlar bo‘lmagan mukammal parvarish liniyasi yetishmayotganini payqashdi.
+                    </p>
+                    <p>
+                        Xorijdan keltiriladigan aksariyat kosmetika vositalari nam va salqin Yevropa yoki Janubi-Sharqiy Osiyo iqlimiga moslashtirilgan bo‘lib, bizning mintaqamizning quruq havosi va yuqori ultrabinafsha nurlanish sharoitida har doim ham kutilgan natijani bermas edi. Shu bois, jamoamiz oldiga aniq maqsad qo‘yildi: mahalliy dorivor o‘simliklar — Quva anori urug‘i, tog‘ za’faroni, na’matak, shirin bodom va moychechakning noyob antioksidant xususiyatlarini Shveytsariya va Janubiy Koreyaning ilg‘or bio-fermentatsiya texnologiyalari bilan birlashtirish.
+                    </p>
+                    <p>
+                        Birinchi 18 oy davomida jamoa 200 dan ortiq tajriba formulalarini sinovdan o‘tkazdi. Har bir krem va zardobning pH darajasi, teriga singish tezligi, teksturasining yengilligi va allergik xavfsizligi mustaqil laboratoriyalarda tekshirildi. 2022-yil oxirida dastlabki 5 ta mahsulotdan iborat kolleksiya taqdim etildi va birinchi oyning o‘zidayoq barcha partiya to‘liq sotilib ketdi. Bugungi kunda Aurelia Botanica assortimentida 14 dan ortiq ilmiy asoslangan vositalar mavjud bo‘lib, brendimiz butun O‘zbekiston bo‘ylab toza va ongli go‘zallik (clean & conscious beauty) ramziga aylandi.
+                    </p>
+                </div>
+
+                <!-- Yillar kesimidagi rivojlanish -->
+                <div class="lg:col-span-6 bg-beige-50 border border-beige-200 p-8 sm:p-10 space-y-8">
+                    <h3 class="font-serif text-2xl font-semibold text-charcoal border-b border-beige-200 pb-4">
+                        Rivojlanish bosqichlari
+                    </h3>
+                    
+                    <div class="relative pl-6 border-l-2 border-gold-500 space-y-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-gold-600">2021-yil — Asos solinishi</span>
+                            <h4 class="font-serif text-xl font-semibold text-charcoal mt-1">Ilmiy laboratoriya va ilk formulalar</h4>
+                            <p class="text-xs text-muted leading-relaxed mt-1">
+                                Toshkentda xususiy kosmetologik laboratoriya tashkil etildi. Sovuq siqish usulida o‘simlik ekstraktlarini ajratib olish texnologiyasi yo‘lga qo‘yildi.
+                            </p>
+                        </div>
+
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-gold-600">2022-yil — Ilk kolleksiya</span>
+                            <h4 class="font-serif text-xl font-semibold text-charcoal mt-1">"Golden Hydration" liniyasi taqdimoti</h4>
+                            <p class="text-xs text-muted leading-relaxed mt-1">
+                                Uch molekulyar gialuron kislotasi va kolloid oltin asosidagi mashhur zardob hamda seramidli krem sotuvga chiqarildi.
+                            </p>
+                        </div>
+
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-gold-600">2024-yil — Xalqaro standartlar</span>
+                            <h4 class="font-serif text-xl font-semibold text-charcoal mt-1">ISO 22716 (GMP) sertifikati</h4>
+                            <p class="text-xs text-muted leading-relaxed mt-1">
+                                Ishlab chiqarish jarayonlari xalqaro kosmetika gigiyenasi va sifat nazorati standartlariga to‘liq moslashtirildi.
+                            </p>
+                        </div>
+
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-gold-600">2026-yil — Yangi ufqlar</span>
+                            <h4 class="font-serif text-xl font-semibold text-charcoal mt-1">Ekologik qadoq va 15 000+ doimiy mijoz</h4>
+                            <p class="text-xs text-muted leading-relaxed mt-1">
+                                Barcha shisha flakonlarni qayta to‘ldirish (refill) dasturi ishga tushirildi va Markaziy Osiyo bo‘ylab yetkazib berish tarmog‘i kengaytirildi.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SIFAT NAZORATI BOSQICHLARI -->
+    <section id="quality" class="py-20 bg-beige-100/70 border-t border-b border-beige-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-gold-600 text-xs font-semibold tracking-[0.25em] uppercase">Mutlaq Xavfsizlik Kafolati</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-semibold text-charcoal mt-2 mb-4">
+                    6 bosqichli qat’iy sifat nazorati tizimi
+                </h2>
+                <p class="text-muted text-sm sm:text-base font-light">
+                    Har bir flakon mijoz qo‘liga yetib borgunga qadar xomashyodan tortib tayyor mahsulotgacha bo‘lgan olti bosqichli laboratoriya tekshiruvidan o‘tadi.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Bosqich 1 -->
+                <div class="bg-white p-7 border border-beige-200">
+                    <span class="font-serif text-3xl text-gold-500 font-bold">01</span>
+                    <h3 class="font-serif text-2xl font-semibold text-charcoal mt-3 mb-2">Xomashyo seleksiyasi va tozaligi</h3>
+                    <p class="text-xs text-muted leading-relaxed">
+                        Biz faqat organik sertifikatga ega, pestitsidlar va og‘ir metallardan xoli hududlarda yetishtirilgan o‘simlik xomashyolarini qabul qilamiz. Har bir partiya kirish nazoratida xromatografiya usuli bilan tekshiriladi.
+                    </p>
+                </div>
+
+                <!-- Bosqich 2 -->
+                <div class="bg-white p-7 border border-beige-200">
+                    <span class="font-serif text-3xl text-gold-500 font-bold">02</span>
+                    <h3 class="font-serif text-2xl font-semibold text-charcoal mt-3 mb-2">Sovuq ekstraksiya texnologiyasi</h3>
+                    <p class="text-xs text-muted leading-relaxed">
+                        Yuqori harorat vitaminlar va antioksidantlarni parchalab yuboradi. Shu sababli biz 35°C dan oshmaydigan past haroratli vakuum ekstraksiyasidan foydalanamiz, bu esa o‘simliklarning 96% foydali moddalarini saqlab qoladi.
+                    </p>
+                </div>
+
+                <!-- Bosqich 3 -->
+                <div class="bg-white p-7 border border-beige-200">
+                    <span class="font-serif text-3xl text-gold-500 font-bold">03</span>
+                    <h3 class="font-serif text-2xl font-semibold text-charcoal mt-3 mb-2">Mikrobiologik sterillik</h3>
+                    <p class="text-xs text-muted leading-relaxed">
+                        Ishlab chiqarish xonalari HEPA filtrlar orqali tozalanadigan "toza xona" (Cleanroom) standartida jihozlangan. Ishlatiladigan suv 5 bosqichli teskari osmos va ultrabinafsha nurlar bilan sterilizatsiya qilinadi.
+                    </p>
+                </div>
+
+                <!-- Bosqich 4 -->
+                <div class="bg-white p-7 border border-beige-200">
+                    <span class="font-serif text-3xl text-gold-500 font-bold">04</span>
+                    <h3 class="font-serif text-2xl font-semibold text-charcoal mt-3 mb-2">pH va barqarorlik testi</h3>
+                    <p class="text-xs text-muted leading-relaxed">
+                        Har bir emulsiya va zardob +4°C dan +45°C gacha bo‘lgan harorat kameralarida "tezlashtirilgan qarish" sinovidan o‘tadi. Bu mahsulotning saqlash muddati davomida qatlamlarga ajralmasligi va pH 5.2–5.5 darajada qolishini kafolatlaydi.
+                    </p>
+                </div>
+
+                <!-- Bosqich 5 -->
+                <div class="bg-white p-7 border border-beige-200">
+                    <span class="font-serif text-3xl text-gold-500 font-bold">05</span>
+                    <h3 class="font-serif text-2xl font-semibold text-charcoal mt-3 mb-2">Klinik va gipoallergen sinov</h3>
+                    <p class="text-xs text-muted leading-relaxed">
+                        Mahsulotlarimiz hech qachon hayvonlarda sinovdan o‘tkazilmaydi (Cruelty-Free). Barcha formulalar ko‘ngilli insonlar guruhida dermatologlar nazorati ostida patch-testdan o‘tkazilib, tirnash xususiyati yo‘qligi tasdiqlanadi.
+                    </p>
+                </div>
+
+                <!-- Bosqich 6 -->
+                <div class="bg-white p-7 border border-beige-200">
+                    <span class="font-serif text-3xl text-gold-500 font-bold">06</span>
+                    <h3 class="font-serif text-2xl font-semibold text-charcoal mt-3 mb-2">UV-himoyalangan qadoqlash</h3>
+                    <p class="text-xs text-muted leading-relaxed">
+                        Tabiiy antioksidantlar yorug‘lik va havo ta’sirida oksidlanmasligi uchun biz maxsus quyosh nurini to‘suvchi shisha flakonlar va havo kiritmaydigan vakuum dozatorlardan (airless pump) foydalanamiz.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 10 TA ASOSIY TABIIY INGREDIENT HAQIDA ENSIKLOPEDIK MA'LUMOT -->
+    <section class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-gold-600 text-xs font-semibold tracking-[0.25em] uppercase">Botanika Ensiklopediyasi</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-semibold text-charcoal mt-2 mb-4">
+                    Formulalarimiz asosini tashkil etuvchi 10 ta oltin ingredient
+                </h2>
+                <p class="text-muted text-sm sm:text-base font-light">
+                    Tabiatning o‘zi yaratgan eng kuchli biologik faol komponentlar va ularning teri hujayralariga ilmiy ta’siri bilan tanishing.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- 1 -->
+                <div class="border border-beige-200 p-6 bg-beige-50/40">
+                    <div class="flex justify-between items-baseline mb-2">
+                        <h3 class="font-serif text-2xl font-semibold text-charcoal">1. Tog‘ Za’faroni (Crocus Sativus)</h3>
+                        <span class="text-[11px] uppercase tracking-wider text-gold-600 font-semibold">Antioksidant</span>
+                    </div>
+                    <p class="text-xs text-muted leading-relaxed">
+                        "Qizil oltin" nomi bilan mashhur bo‘lgan za’faron tarkibida krotsin, safranal va kempferol kabi noyob antioksidantlar mavjud. U ultrabinafsha nurlar keltirib chiqaradigan oksidlovchi stressni bartaraf etadi, tirozinaza fermentini bloklab pigment dog‘larni ochartiradi va xira teriga tabiiy yorqinlik qaytaradi.
+                    </p>
+                </div>
+
+                <!-- 2 -->
+                <div class="border border-beige-200 p-6 bg-beige-50/40">
+                    <div class="flex justify-between items-baseline mb-2">
+                        <h3 class="font-serif text-2xl font-semibold text-charcoal">2. Bakuchiol (Psoralea Corylifolia)</h3>
+                        <span class="text-[11px] uppercase tracking-wider text-gold-600 font-semibold">Tabiiy Retinol</span>
+                    </div>
+                    <p class="text-xs text-muted leading-relaxed">
+                        Babchi o‘simligi urug‘idan olinadigan 100% tabiiy komponent. Klinik tadqiqotlar shuni ko‘rsatdiki, bakuchiol I, III va IV turdagi kollagen ishlab chiqarishni xuddi retinol kabi rag‘batlantiradi, ammo terida qizarish, po‘st tashlash va quyoshga sezgirlik keltirib chiqarmaydi. Homilador ayollar uchun ham mutlaqo xavfsiz.
+                    </p>
+                </div>
+
+                <!-- 3 -->
+                <div class="border border-beige-200 p-6 bg-beige-50/40">
+                    <div class="flex justify-between items-baseline mb-2">
+                        <h3 class="font-serif text-2xl font-semibold text-charcoal">3. Osiyo Sentellasi (Centella Asiatica)</h3>
+                        <span class="text-[11px] uppercase tracking-wider text-gold-600 font-semibold">Tiklovchi</span>
+                    </div>
+                    <p class="text-xs text-muted leading-relaxed">
+                        Tarkibidagi madecassoside va asiaticoside moddalari tufayli terining eng kuchli "qutqaruvchisi" hisoblanadi. U mikro-yallig‘lanishlarni tezda so‘ndiradi, kapillyar devorlarini mustahkamlab kuperoz belgilarini kamaytiradi va shikastlangan epidermisning regeneratsiyasini 2 barobar tezlashtiradi.
+                    </p>
+                </div>
+
+                <!-- 4 -->
+                <div class="border border-beige-200 p-6 bg-beige-50/40">
+                    <div class="flex justify-between items-baseline mb-2">
+                        <h3 class="font-serif text-2xl font-semibold text-charcoal">4. Quva Anori Urug‘i Moyi (Punica Granatum)</h3>
+                        <span class="text-[11px] uppercase tracking-wider text-gold-600 font-semibold">Oziqlantiruvchi</span>
+                    </div>
+                    <p class="text-xs text-muted leading-relaxed">
+                        Faqat anor urug‘idagina uchraydigan kamyob punik kislotasi (Omega-5) ga boy. Bu yog‘ kislotasi kuchli yallig‘lanishga qarshi xususiyatga ega bo‘lib, yetuk va quruq terining elastikligini tiklaydi, erkin radikallarni zararsizlantiradi va terining qarish jarayonini sekinlashtiradi.
+                    </p>
+                </div>
+
+                <!-- 5 -->
+                <div class="border border-beige-200 p-6 bg-beige-50/40">
+                    <div class="flex justify-between items-baseline mb-2">
+                        <h3 class="font-serif text-2xl font-semibold text-charcoal">5. Bio-fermentlangan Gialuron Kislotasi</h3>
+                        <span class="text-[11px] uppercase tracking-wider text-gold-600 font-semibold">Namlantiruvchi</span>
+                    </div>
+                    <p class="text-xs text-muted leading-relaxed">
+                        O‘simlik shakarlarini bio-fermentatsiya qilish orqali olinadigan sof polisaxarid. Bizning formulalarimizda uning 3 xil molekulyar massasi qo‘llaniladi: yirik molekulalar sirtni silliqlaydi, mayda molekulalar esa dermisgacha kirib, hujayralararo suv muvozanatini uzoq muddat ushlab turadi.
+                    </p>
+                </div>
+
+                <!-- 6 -->
+                <div class="border border-beige-200 p-6 bg-beige-50/40">
+                    <div class="flex justify-between items-baseline mb-2">
+                        <h3 class="font-serif text-2xl font-semibold text-charcoal">6. Damashq Atirguli Gidrolati (Rosa Damascena)</h3>
+                        <span class="text-[11px] uppercase tracking-wider text-gold-600 font-semibold">Tonuslovchi</span>
+                    </div>
+                    <p class="text-xs text-muted leading-relaxed">
+                        Yangi terilgan atirgul yaproqlarini bug‘da distillash orqali olinadigan sof gul suvi. U terining tabiiy kislota-ishqor balansini (pH 5.4) tiklaydi, qattiq vodoprovod suvining zararli ta’sirini neytrallaydi va teriga mayin ipakdek silliqlik baxsh etadi.
+                    </p>
+                </div>
+
+                <!-- 7 -->
+                <div class="border border-beige-200 p-6 bg-beige-50/40">
+                    <div class="flex justify-between items-baseline mb-2">
+                        <h3 class="font-serif text-2xl font-semibold text-charcoal">7. Zaytun Skvalani (Olive Squalane)</h3>
+                        <span class="text-[11px] uppercase tracking-wider text-gold-600 font-semibold">Lipid Himoya</span>
+                    </div>
+                    <p class="text-xs text-muted leading-relaxed">
+                        Inson terisi yog‘ining (sebum) tabiiy tarkibiy qismi bo‘lgan skvalenning barqaror o‘simlik shakli. U teri bilan 100% biokompatibel bo‘lgani uchun bir zumda so‘riladi, teshiklarni tiqmaydi va namlikning bug‘lanib ketishiga qarshi ko‘rinmas himoya qalqonini yaratadi.
+                    </p>
+                </div>
+
+                <!-- 8 -->
+                <div class="border border-beige-200 p-6 bg-beige-50/40">
+                    <div class="flex justify-between items-baseline mb-2">
+                        <h3 class="font-serif text-2xl font-semibold text-charcoal">8. Bio-Seramidlar Kompleksi (NP, AP, EOP)</h3>
+                        <span class="text-[11px] uppercase tracking-wider text-gold-600 font-semibold">To‘siq Quruvchi</span>
+                    </div>
+                    <p class="text-xs text-muted leading-relaxed">
+                        Teri hujayralarini bir-biriga bog‘lab turuvchi "sement" vazifasini bajaruvchi tabiiy lipidlar. Sovuq havo, kislotalar yoki noto‘g‘ri tozalash natijasida shikastlangan teri barerini tiklaydi, o‘ta sezgirlik va suvsizlanishni butunlay bartaraf etadi.
+                    </p>
+                </div>
+
+                <!-- 9 -->
+                <div class="border border-beige-200 p-6 bg-beige-50/40">
+                    <div class="flex justify-between items-baseline mb-2">
+                        <h3 class="font-serif text-2xl font-semibold text-charcoal">9. Niatsinamid (Vitamin B3)</h3>
+                        <span class="text-[11px] uppercase tracking-wider text-gold-600 font-semibold">Ko‘p Funksiyali</span>
+                    </div>
+                    <p class="text-xs text-muted leading-relaxed">
+                        Dermatologiyaning eng ko‘p o‘rganilgan universal vitamini. U teri yog‘i ajralishini muvozanatlashtiradi, kengaygan teshiklarni vizual ravishda kichraytiradi, terining o‘z seramidlarini ishlab chiqarishni oshiradi va yuz rangini bir tekisga keltiradi.
+                    </p>
+                </div>
+
+                <!-- 10 -->
+                <div class="border border-beige-200 p-6 bg-beige-50/40">
+                    <div class="flex justify-between items-baseline mb-2">
+                        <h3 class="font-serif text-2xl font-semibold text-charcoal">10. Moychechak Bisabololi (Alpha-Bisabolol)</h3>
+                        <span class="text-[11px] uppercase tracking-wider text-gold-600 font-semibold">Sokinlashtiruvchi</span>
+                    </div>
+                    <p class="text-xs text-muted leading-relaxed">
+                        Dorivor moychechak efir moyidan ajratib olinadigan eng faol tinchlantiruvchi molekula. U kuchli antibakterial va yallig‘lanishga qarshi ta’sirga ega bo‘lib, allergik reaksiyalar, quyoshdan qizarish va qichishishni bir necha daqiqada bartaraf etadi.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="py-16 bg-beige-100 border-t border-beige-200 text-center">
+        <div class="max-w-3xl mx-auto px-4">
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mb-4">
+                Teringiz uchun mos formulani tanlashga qiynalyapsizmi?
+            </h2>
+            <p class="text-muted text-sm sm:text-base font-light mb-8">
+                Aurelia Botanica kosmetologlari sizning teri turingiz va yoshingizga mos keladigan individual parvarish dasturini bepul tuzib berishadi.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="blog.html#consultation" class="gold-gradient text-white px-8 py-4 text-xs font-semibold uppercase tracking-widest hover:opacity-95 transition">
+                    Bepul maslahat olish
+                </a>
+                <a href="catalog.html" class="border border-charcoal text-charcoal px-8 py-4 text-xs font-semibold uppercase tracking-widest hover:bg-charcoal hover:text-white transition">
+                    Katalogga o‘tish
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-beige-50 border-t border-beige-200 pt-16 pb-8 text-sm text-muted">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-beige-200">
+                <div>
+                    <a href="index.html" class="font-serif text-2xl tracking-[0.15em] font-semibold text-charcoal">
+                        AURELIA <span class="text-gold-500 font-normal">BOTANICA</span>
+                    </a>
+                    <p class="mt-4 text-xs leading-relaxed">
+                        Tabiiy o‘simlik ekstraktlari va zamonaviy dermatologiya yutuqlarini birlashtirgan premium kosmetika brendi. Teringiz salomatligi — bizning oliy maqsadimiz.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-serif text-lg font-semibold text-charcoal mb-4">Navigatsiya</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li><a href="index.html" class="hover:text-gold-600 transition">Bosh sahifa</a></li>
+                        <li><a href="catalog.html" class="hover:text-gold-600 transition">Mahsulotlar katalogi</a></li>
+                        <li><a href="product.html" class="hover:text-gold-600 transition">Bestseller zardob</a></li>
+                        <li><a href="about.html" class="hover:text-gold-600 transition">Biz haqimizda va Ingredientlar</a></li>
+                        <li><a href="blog.html" class="hover:text-gold-600 transition">Kosmetolog blogi va Aloqa</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-serif text-lg font-semibold text-charcoal mb-4">Mijozlar uchun</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li><a href="blog.html#faq" class="hover:text-gold-600 transition">Ko‘p beriladigan savollar (FAQ)</a></li>
+                        <li><a href="blog.html#consultation" class="hover:text-gold-600 transition">Bepul onlayn maslahat</a></li>
+                        <li><a href="about.html#quality" class="hover:text-gold-600 transition">Sifat sertifikatlari</a></li>
+                        <li><a href="#" class="hover:text-gold-600 transition">Yetkazib berish va to‘lov</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-serif text-lg font-semibold text-charcoal mb-4">Aloqa</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li>Toshkent sh., Mirzo Ulug‘bek tumani, Buyuk Ipak Yo‘li ko‘chasi, 42-uy</li>
+                        <li>Telefon: +998 (71) 200-45-67</li>
+                        <li>Email: info@aureliabotanica.uz</li>
+                        <li>Ish vaqti: Har kuni 09:00 – 21:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs">
+                <p>&copy; 2026 Aurelia Botanica. Barcha huquqlar himoyalangan.</p>
+                <div class="flex space-x-6 mt-4 sm:mt-0">
+                    <a href="#" class="hover:text-gold-600">Instagram</a>
+                    <a href="#" class="hover:text-gold-600">Telegram</a>
+                    <a href="#" class="hover:text-gold-600">YouTube</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- YON SAVATCHA -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-charcoal/50 backdrop-blur-xs" onclick="toggleCart()"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-beige-50 shadow-2xl flex flex-col justify-between p-6">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-beige-200">
+                    <h3 class="font-serif text-2xl font-semibold text-charcoal">Sizning savatchangiz</h3>
+                    <button onclick="toggleCart()" class="text-muted hover:text-charcoal text-2xl">&times;</button>
+                </div>
+                <div id="cart-items" class="mt-6 space-y-4 max-h-[60vh] overflow-y-auto">
+                    <p class="text-sm text-muted text-center py-10">Savatchangiz hozircha bo‘sh.</p>
+                </div>
+            </div>
+            <div class="border-t border-beige-200 pt-4">
+                <div class="flex justify-between text-base font-semibold text-charcoal mb-4">
+                    <span>Jami summa:</span>
+                    <span id="cart-total">0 so‘m</span>
+                </div>
+                <button onclick="checkout()" class="w-full gold-gradient text-white py-3.5 text-xs font-semibold uppercase tracking-widest hover:opacity-95 transition">
+                    Buyurtmani rasmiylashtirish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        let cart = JSON.parse(localStorage.getItem('aurelia_cart')) || [];
+
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count');
+            const itemsEl = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            countEl.textContent = totalItems;
+
+            if (cart.length === 0) {
+                itemsEl.innerHTML = '<p class="text-sm text-muted text-center py-10">Savatchangiz hozircha bo‘sh.</p>';
+                totalEl.textContent = '0 so‘m';
+                return;
+            }
+
+            let totalPrice = 0;
+            itemsEl.innerHTML = cart.map((item, index) => {
+                totalPrice += item.price * item.qty;
+                return `
+                    <div class="flex items-center justify-between bg-white p-3.5 border border-beige-200">
+                        <div>
+                            <h4 class="font-serif font-semibold text-base text-charcoal">${item.name}</h4>
+                            <p class="text-xs text-muted">${item.price.toLocaleString('uz-UZ')} so‘m x ${item.qty}</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="changeCartQty(${index}, -1)" class="w-6 h-6 border border-beige-300 text-xs hover:bg-beige-100">-</button>
+                            <span class="text-xs font-medium">${item.qty}</span>
+                            <button onclick="changeCartQty(${index}, 1)" class="w-6 h-6 border border-beige-300 text-xs hover:bg-beige-100">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = totalPrice.toLocaleString('uz-UZ') + ' so‘m';
+            localStorage.setItem('aurelia_cart', JSON.stringify(cart));
+        }
+
+        function changeCartQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function toggleCart(forceOpen = false) {
+            const drawer = document.getElementById('cart-drawer');
+            if (forceOpen) {
+                drawer.classList.remove('hidden');
+            } else {
+                drawer.classList.toggle('hidden');
+            }
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert("Savatchangiz bo‘sh!");
+                return;
+            }
+            alert("Buyurtmangiz qabul qilindi! Operatorimiz tez orada siz bilan bog‘lanadi.");
+            cart = [];
+            localStorage.removeItem('aurelia_cart');
+            updateCartUI();
+            toggleCart();
+        }
+
+        updateCartUI();
+    </script>
+</body>
+</html>

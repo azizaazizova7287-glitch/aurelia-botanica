@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurelia Gold Hyaluronic Serum | AURELIA BOTANICA</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        beige: {
+                            50: '#FDFBF7',
+                            100: '#F7F3EB',
+                            200: '#EFE6D5',
+                            300: '#E2D2B5',
+                        },
+                        gold: {
+                            400: '#D4AF37',
+                            500: '#C5A059',
+                            600: '#A6823E',
+                        },
+                        charcoal: '#2C2A29',
+                        muted: '#6E6A67'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #2C2A29;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        h1, h2, h3, h4, .font-serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #C5A059 0%, #DFC07D 50%, #A6823E 100%);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-white">
+
+    <!-- Yuqori e'lonlar paneli -->
+    <div class="bg-charcoal text-beige-100 text-xs py-2.5 px-4 text-center tracking-widest uppercase">
+        O‘zbekiston bo‘ylab 500 000 so‘mdan yuqori xaridlarga bepul yetkazib berish | Har bir buyurtmaga 2 ta sinov namunasi sovg‘a!
+    </div>
+
+    <!-- Navigatsiya (Header) -->
+    <header class="sticky top-0 z-40 bg-beige-50/90 backdrop-blur-md border-b border-beige-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Mobil menyu tugmasi -->
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" class="text-charcoal hover:text-gold-500 focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Logotip -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="font-serif text-2xl sm:text-3xl tracking-[0.2em] font-semibold text-charcoal">
+                        AURELIA <span class="text-gold-500 font-normal">BOTANICA</span>
+                    </a>
+                </div>
+
+                <!-- Asosiy menyu -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-charcoal hover:text-gold-500 transition text-sm tracking-wider uppercase">Bosh sahifa</a>
+                    <a href="catalog.html" class="text-charcoal hover:text-gold-500 transition text-sm tracking-wider uppercase">Katalog</a>
+                    <a href="product.html" class="text-gold-600 font-medium text-sm tracking-wider uppercase border-b border-gold-500 pb-1">Bestseller</a>
+                    <a href="about.html" class="text-charcoal hover:text-gold-500 transition text-sm tracking-wider uppercase">Biz haqimizda</a>
+                    <a href="blog.html" class="text-charcoal hover:text-gold-500 transition text-sm tracking-wider uppercase">Blog va Aloqa</a>
+                </nav>
+
+                <!-- Savatcha -->
+                <div class="flex items-center space-x-5">
+                    <button onclick="toggleCart()" class="relative text-charcoal hover:text-gold-500 transition flex items-center space-x-1">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        <span id="cart-count" class="bg-gold-500 text-white text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobil menyu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-beige-50 border-b border-beige-200 px-4 pt-2 pb-6 space-y-3">
+            <a href="index.html" class="block py-2 text-charcoal text-sm uppercase tracking-wider">Bosh sahifa</a>
+            <a href="catalog.html" class="block py-2 text-charcoal text-sm uppercase tracking-wider">Katalog</a>
+            <a href="product.html" class="block py-2 text-gold-600 font-medium text-sm uppercase tracking-wider">Bestseller</a>
+            <a href="about.html" class="block py-2 text-charcoal text-sm uppercase tracking-wider">Biz haqimizda</a>
+            <a href="blog.html" class="block py-2 text-charcoal text-sm uppercase tracking-wider">Blog va Aloqa</a>
+        </div>
+    </header>
+
+    <!-- NON-USHOQ (BREADCRUMB) -->
+    <div class="bg-beige-100/60 border-b border-beige-200 py-3">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-xs text-muted uppercase tracking-wider">
+            <a href="index.html" class="hover:text-gold-600">Bosh sahifa</a> <span class="mx-2">/</span>
+            <a href="catalog.html" class="hover:text-gold-600">Faol Zardoblar</a> <span class="mx-2">/</span>
+            <span class="text-charcoal font-medium">Aurelia Gold Hyaluronic Serum</span>
+        </div>
+    </div>
+
+    <!-- ASOSIY MAHSULOT BLOKI -->
+    <section class="py-12 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Chap ustun: Galereya -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="aspect-[4/5] bg-beige-100 border border-beige-200 overflow-hidden relative">
+                        <span class="absolute top-4 left-4 bg-gold-500 text-white text-[11px] uppercase tracking-widest px-3 py-1.5 z-10">
+                            №1 Bestseller
+                        </span>
+                        <img id="main-product-img" src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=1000&q=80" 
+                             alt="Aurelia Gold Hyaluronic Serum" 
+                             class="w-full h-full object-cover transition duration-500">
+                    </div>
+                    <!-- Kichik rasmlar -->
+                    <div class="grid grid-cols-4 gap-3">
+                        <button onclick="changeImage('https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=1000&q=80')" class="aspect-square border-2 border-gold-500 overflow-hidden bg-beige-100">
+                            <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=300&q=80" alt="Flakon ko'rinishi" class="w-full h-full object-cover">
+                        </button>
+                        <button onclick="changeImage('https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=1000&q=80')" class="aspect-square border border-beige-200 hover:border-gold-500 overflow-hidden bg-beige-100">
+                            <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=300&q=80" alt="Zardob teksturasi" class="w-full h-full object-cover">
+                        </button>
+                        <button onclick="changeImage('https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=1000&q=80')" class="aspect-square border border-beige-200 hover:border-gold-500 overflow-hidden bg-beige-100">
+                            <img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=300&q=80" alt="Tabiiy ingredientlar" class="w-full h-full object-cover">
+                        </button>
+                        <button onclick="changeImage('https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=1000&q=80')" class="aspect-square border border-beige-200 hover:border-gold-500 overflow-hidden bg-beige-100">
+                            <img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=300&q=80" alt="Qadoqlanishi" class="w-full h-full object-cover">
+                        </button>
+                    </div>
+                </div>
+
+                <!-- O'ng ustun: Mahsulot tafsilotlari va xarid -->
+                <div class="lg:col-span-6">
+                    <div class="flex items-center space-x-2 text-xs text-gold-600 uppercase tracking-widest font-semibold mb-2">
+                        <span>Chuqur Namlantiruvchi Zardob</span>
+                        <span>•</span>
+                        <span>pH 5.3</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-semibold text-charcoal leading-tight mb-3">
+                        Aurelia Gold Hyaluronic Serum
+                    </h1>
+                    
+                    <!-- Reyting -->
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="flex text-gold-500 text-sm">★★★★★</div>
+                        <span class="text-xs text-muted">(148 ta tasdiqlangan mijoz sharhi)</span>
+                    </div>
+
+                    <!-- Narx -->
+                    <div class="mb-6 pb-6 border-b border-beige-200">
+                        <p id="product-price" class="text-3xl font-semibold text-charcoal">320 000 so‘m</p>
+                        <p id="product-price-per-ml" class="text-xs text-muted mt-1">1 ml narxi: 10 667 so‘m • Omborda mavjud</p>
+                    </div>
+
+                    <!-- Qisqa kirish tavsifi -->
+                    <p class="text-muted text-sm sm:text-base leading-relaxed font-light mb-8">
+                        Uch xil molekulyar og‘irlikdagi gialuron kislotasi (2%), 24 karatli bio-aktiv kolloid oltin zarralari va organik Damashq atirguli gidrolatiga asoslangan intensiv namlantiruvchi zardob. Terining eng chuqur qatlamlariga bir necha soniya ichida singib, suvsizlanish chiziqlarini tekislaydi, yopishqoqlik qoldirmaydi va yuzga tabiiy ichki nur bag‘ishlaydi.
+                    </p>
+
+                    <!-- Hajm tanlash (30 / 50 / 100 ml) -->
+                    <div class="mb-8">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-semibold uppercase tracking-widest text-charcoal">Flakon hajmini tanlang:</span>
+                            <span id="selected-size-note" class="text-xs text-gold-600">Standart (2 oylik kurs)</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3">
+                            <button onclick="selectSize(30, 320000, 'Standart (2 oylik kurs)')" id="size-30" class="size-btn border-2 border-gold-500 bg-beige-100 py-3.5 px-4 text-center transition">
+                                <span class="block font-serif text-xl font-bold text-charcoal">30 ml</span>
+                                <span class="block text-[11px] text-muted mt-0.5">320 000 so‘m</span>
+                            </button>
+                            <button onclick="selectSize(50, 480000, 'Tejamkor (-10% foyda)')" id="size-50" class="size-btn border border-beige-300 bg-white hover:border-gold-500 py-3.5 px-4 text-center transition">
+                                <span class="block font-serif text-xl font-bold text-charcoal">50 ml</span>
+                                <span class="block text-[11px] text-muted mt-0.5">480 000 so‘m</span>
+                            </button>
+                            <button onclick="selectSize(100, 840000, 'Professional / Oilaviy (-21% foyda)')" id="size-100" class="size-btn border border-beige-300 bg-white hover:border-gold-500 py-3.5 px-4 text-center transition">
+                                <span class="block font-serif text-xl font-bold text-charcoal">100 ml</span>
+                                <span class="block text-[11px] text-muted mt-0.5">840 000 so‘m</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Miqdor va Savatchaga qo'shish -->
+                    <div class="flex flex-col sm:flex-row gap-4 mb-8">
+                        <div class="flex items-center border border-beige-300 bg-white w-full sm:w-36 justify-between px-4 py-3.5">
+                            <button onclick="updateQty(-1)" class="text-lg text-muted hover:text-charcoal font-medium">-</button>
+                            <span id="qty-display" class="text-sm font-semibold text-charcoal">1</span>
+                            <button onclick="updateQty(1)" class="text-lg text-muted hover:text-charcoal font-medium">+</button>
+                        </div>
+                        <button onclick="addCurrentProductToCart()" class="flex-1 gold-gradient text-white py-4 px-8 text-xs font-semibold uppercase tracking-[0.2em] hover:opacity-95 transition shadow-sm">
+                            Savatchaga qo‘shish
+                        </button>
+                    </div>
+
+                    <!-- Kafolatlar -->
+                    <div class="grid grid-cols-2 gap-4 pt-6 border-t border-beige-200 text-xs text-muted">
+                        <div class="flex items-start space-x-2.5">
+                            <span class="text-gold-600 text-base">✦</span>
+                            <span>100% tabiiy konservantlar, paraben va silikonlarsiz</span>
+                        </div>
+                        <div class="flex items-start space-x-2.5">
+                            <span class="text-gold-600 text-base">✦</span>
+                            <span>Homiladorlik va emizish davrida mutlaqo xavfsiz</span>
+                        </div>
+                        <div class="flex items-start space-x-2.5">
+                            <span class="text-gold-600 text-base">✦</span>
+                            <span>Toshkent bo‘ylab 24 soat ichida yetkazib berish</span>
+                        </div>
+                        <div class="flex items-start space-x-2.5">
+                            <span class="text-gold-600 text-base">✦</span>
+                            <span>Klinik va dermatologik sinovdan o‘tgan</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BATAFSIL MA'LUMOTLAR (TAVSIF, INCI TAHLILI, QO'LLASH TARTIBI, FAQ — 1200+ SO'Z) -->
+    <section class="py-16 bg-white border-t border-beige-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- 1. TO'LIQ TAVSIF VA KLINIK SAMARADORLIK -->
+            <div class="mb-16">
+                <span class="text-gold-600 text-xs font-semibold tracking-[0.25em] uppercase">Ilmiy Yondashuv</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-semibold text-charcoal mt-2 mb-6">
+                    Mahsulotning to‘liq tavsifi va teriga ta’sir mexanizmi
+                </h2>
+                <div class="space-y-4 text-charcoal/90 text-base leading-relaxed font-light">
+                    <p>
+                        O‘zbekistonning keskin kontinental iqlimi — yozning jazirama quyoshi, quruq shamollar va qishki isitish tizimlari — terining namlik zaxirasini tezda sarflab yuboradi. Oddiy gialuron zardoblari ko‘pincha faqat bitta turdagi yirik molekulali gialuron kislotasidan iborat bo‘ladi. Bunday yirik molekulalar terining yuza qatlamida qolib, havodagi namlik past bo‘lganda (masalan, quruq xonada) aksincha terining ichki qatlamlaridagi namlikni yuzaga tortib chiqarishi va quruqlikni yanada kuchaytirishi mumkin.
+                    </p>
+                    <p>
+                        <strong>Aurelia Gold Hyaluronic Serum</strong> formulasi ushbu muammoni bartaraf etish uchun <em>"Kaskadli Namlantirish Texnologiyasi"</em> asosida ishlab chiqilgan. Unda uch xil molekulyar og‘irlikdagi gialuron kislotasi birlashtirilgan: yuqori molekulyar gialuron teri yuzasida nafas oluvchi himoya pardasini hosil qiladi; o‘rta molekulyar fraksiya epidermisning o‘rta qatlamlarida namlikni tutib turadi; o‘ta past molekulyar (oligo-gialuron) esa bazal qatlamgacha yetib borib, hujayralarning o‘z gialuron sintezini faollashtiradi.
+                    </p>
+                    <p>
+                        Formuladagi <strong>24 karatli kolloid oltin zarralari</strong> shunchaki hashamat elementi emas. Nano-o‘lchamdagi sof oltin ionlari teri hujayralari orasidagi mikro-elektr impulslarni yaxshilaydi, faol botanik ekstraktlarning epidermisga kirish tezligini 3 barobarga oshiradi va erkin radikallarga qarshi kuchli katalizator vazifasini bajaradi. Muntazam 4 haftalik qo‘llashdan so‘ng terining elastikligi 34% ga oshishi, suvsizlanishdan kelib chiqqan mayda to‘rsimon ajinlar esa sezilarli darajada tekislanishi klinik sinovlarda tasdiqlangan.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 2. INGREDIENTLAR (INCI) CHUQUR TAHLILI -->
+            <div class="mb-16 pt-12 border-t border-beige-200">
+                <span class="text-gold-600 text-xs font-semibold tracking-[0.25em] uppercase">Shaffof Formula</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-semibold text-charcoal mt-2 mb-4">
+                    Ingredientlar (INCI) batafsil tahlili
+                </h2>
+                <p class="text-muted text-sm mb-8 font-light">
+                    Biz har bir tomchida nima borligini yashirmaymiz. Quyida mahsulot tarkibidagi asosiy faol moddalar va ularning biokimyoviy vazifalari keltirilgan:
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-beige-50 p-6 border border-beige-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="font-serif text-xl font-bold text-charcoal">Sodium Hyaluronate (3D Complex)</h3>
+                            <span class="text-xs bg-gold-500/15 text-gold-600 px-2.5 py-0.5 font-semibold">2.0%</span>
+                        </div>
+                        <p class="text-xs text-muted leading-relaxed">
+                            O‘z og‘irligidan 1000 barobar ko‘p suv molekulasini biriktira oladigan tabiiy polisaxarid. Uch xil molekulyar massasi (1500 kDa, 300 kDa va 10 kDa) tufayli terining barcha qatlamlarida kompleks namlik muvozanatini ta’minlaydi.
+                        </p>
+                    </div>
+
+                    <div class="bg-beige-50 p-6 border border-beige-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="font-serif text-xl font-bold text-charcoal">Colloidal Gold (24K Bio-Gold)</h3>
+                            <span class="text-xs bg-gold-500/15 text-gold-600 px-2.5 py-0.5 font-semibold">0.5%</span>
+                        </div>
+                        <p class="text-xs text-muted leading-relaxed">
+                            Tozalangan sof oltin suspenziyasi. Hujayra metabolizmini tezlashtiradi, qon mikrosirkulyatsiyasini yaxshilaydi, teriga sog‘lom pushti-oltin jilo beradi va yallig‘lanishga qarshi ta’sir ko‘rsatadi.
+                        </p>
+                    </div>
+
+                    <div class="bg-beige-50 p-6 border border-beige-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="font-serif text-xl font-bold text-charcoal">Rosa Damascena Flower Water</h3>
+                            <span class="text-xs bg-gold-500/15 text-gold-600 px-2.5 py-0.5 font-semibold">68.0%</span>
+                        </div>
+                        <p class="text-xs text-muted leading-relaxed">
+                            Oddiy distillangan suv o‘rniga zardob bazasi sifatida organik Damashq atirguli gidrolati ishlatilgan. U terini tonusga keltiradi, qizarishni bosadi va tabiiy antioksidant himoya yaratadi.
+                        </p>
+                    </div>
+
+                    <div class="bg-beige-50 p-6 border border-beige-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="font-serif text-xl font-bold text-charcoal">Panthenol & Betaine</h3>
+                            <span class="text-xs bg-gold-500/15 text-gold-600 px-2.5 py-0.5 font-semibold">4.5%</span>
+                        </div>
+                        <p class="text-xs text-muted leading-relaxed">
+                            Provitamin B5 (pantenol) va qand lavlagidan olingan betain terining himoya to‘sig‘ini mustahkamlaydi, mikro-yoriqlarni bitiradi va zardobning terida yopishqoq bo‘lib qolmasligini ta’minlaydi.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- To'liq INCI ro'yxati -->
+                <div class="bg-beige-100 p-5 border border-beige-200">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">To‘liq INCI tarkibi (Xalqaro nomenklatura):</p>
+                    <p class="text-xs text-muted leading-relaxed font-mono">
+                        Rosa Damascena Flower Water, Aqua (Purified Water), Glycerin, Betaine, Panthenol, Sodium Hyaluronate, Hydrolyzed Hyaluronic Acid, Sodium Acetylated Hyaluronate, Colloidal Gold, Centella Asiatica Leaf Extract, Allantoin, Trehalose, Xanthan Gum, Leuconostoc/Radish Root Ferment Filtrate (Tabiiy o‘simlik konservanti), Citric Acid.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3. QO'LLASH TARTIBI (BOSQICHMA-BOSQICH) -->
+            <div class="mb-16 pt-12 border-t border-beige-200">
+                <span class="text-gold-600 text-xs font-semibold tracking-[0.25em] uppercase">Maksimal Natija Uchun</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-semibold text-charcoal mt-2 mb-6">
+                    To‘g‘ri qo‘llash tartibi va muhim qoidalar
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="border border-beige-200 p-5">
+                        <span class="font-serif text-3xl text-gold-500 font-bold">01</span>
+                        <h4 class="font-serif text-xl font-semibold text-charcoal mt-2 mb-2">Tozalash</h4>
+                        <p class="text-xs text-muted leading-relaxed">
+                            Ertalab va kechqurun yuzingizni yumshoq gel bilan yuving. Sochiq bilan qattiq artmang — teri biroz nam holatda qolishi kerak.
+                        </p>
+                    </div>
+                    <div class="border border-beige-200 p-5">
+                        <span class="font-serif text-3xl text-gold-500 font-bold">02</span>
+                        <h4 class="font-serif text-xl font-semibold text-charcoal mt-2 mb-2">Dozalash</h4>
+                        <p class="text-xs text-muted leading-relaxed">
+                            Pipetka yordamida kaftingizga 3–4 tomchi zardob tomizing. Pipetkani yuz terisiga tekkizmaslikka harakat qiling (gigiyena uchun).
+                        </p>
+                    </div>
+                    <div class="border border-beige-200 p-5">
+                        <span class="font-serif text-3xl text-gold-500 font-bold">03</span>
+                        <h4 class="font-serif text-xl font-semibold text-charcoal mt-2 mb-2">Singdirish</h4>
+                        <p class="text-xs text-muted leading-relaxed">
+                            Zardobni barmoq uchlari bilan yuz, bo‘yin va dekolte sohasiga yengil bosib (patting harakatlari bilan) taqsimlang. 30 soniya kuting.
+                        </p>
+                    </div>
+                    <div class="border border-beige-200 p-5">
+                        <span class="font-serif text-3xl text-gold-500 font-bold">04</span>
+                        <h4 class="font-serif text-xl font-semibold text-charcoal mt-2 mb-2">Muhrlash</h4>
+                        <p class="text-xs text-muted leading-relaxed">
+                            Zardob to‘liq qurib ketmasidan ustidan o‘zingizning kundalik yoki tungi kremingizni surting. Bu namlikni teri ichida qulflaydi.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. MAHSULOT BO'YICHA SAVOL-JAVOBLAR (FAQ) -->
+            <div class="pt-12 border-t border-beige-200">
+                <span class="text-gold-600 text-xs font-semibold tracking-[0.25em] uppercase">Ko‘p So‘raladigan Savollar</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-semibold text-charcoal mt-2 mb-8">
+                    Ushbu mahsulot haqida savol-javoblar
+                </h2>
+
+                <div class="space-y-4">
+                    <details class="group bg-beige-50 border border-beige-200 p-5" open>
+                        <summary class="flex justify-between items-center font-serif text-xl font-semibold text-charcoal cursor-pointer list-none">
+                            <span>Zardob tarkibidagi oltin zarralari yuzda yaltirab ko‘rinib turadimi?</span>
+                            <span class="text-gold-600 text-2xl group-open:rotate-45 transition">+</span>
+                        </summary>
+                        <p class="text-sm text-muted leading-relaxed mt-3 font-light">
+                            Yo‘q, zardob tarkibida yirik bezak yaltiroqlari (glitter) emas, balki mikroskopik kolloid oltin ionlari ishlatilgan. Zardob teriga surtilganda bir necha soniya ichida to‘liq so‘riladi va yuzda hech qanday sun’iy yaltirash yoki iz qoldirmaydi — faqat terining tabiiy sog‘lom va tiniq ko‘rinishini ta’minlaydi.
+                        </p>
+                    </details>
+
+                    <details class="group bg-beige-50 border border-beige-200 p-5">
+                        <summary class="flex justify-between items-center font-serif text-xl font-semibold text-charcoal cursor-pointer list-none">
+                            <span>Yog‘li va aknega moyil teri egalari ham bu zardobdan foydalansa bo‘ladimi?</span>
+                            <span class="text-gold-600 text-2xl group-open:rotate-45 transition">+</span>
+                        </summary>
+                        <p class="text-sm text-muted leading-relaxed mt-3 font-light">
+                            Albatta! Formuladagi tarkibiy qismlar 100% yog‘siz (oil-free) va nokomedogen hisoblanadi, ya’ni teshiklarni umuman tiqmaydi. Aksincha, ko‘pincha yog‘li teri namlik yetishmovchiligidan yanada ko‘proq yog‘ ishlab chiqaradi. Ushbu zardob terini suv bilan to‘yintirib, ortiqcha sebum ajralishini kamaytirishga yordam beradi.
+                        </p>
+                    </details>
+
+                    <details class="group bg-beige-50 border border-beige-200 p-5">
+                        <summary class="flex justify-between items-center font-serif text-xl font-semibold text-charcoal cursor-pointer list-none">
+                            <span>Zardobni Retinol, Vitamin C yoki kislotalar bilan birga ishlatsa bo‘ladimi?</span>
+                            <span class="text-gold-600 text-2xl group-open:rotate-45 transition">+</span>
+                        </summary>
+                        <p class="text-sm text-muted leading-relaxed mt-3 font-light">
+                            Ha, gialuron kislotasi va pantenol barcha faol moddalar (Retinol, Bakuchiol, Vitamin C, AHA/BHA kislotalar, Peptidlar) bilan mukammal uyg‘unlashadi. Hattoki, kuchli faol vositalardan keyin ushbu zardobni surtish terining qurishi va qizarishining oldini oluvchi eng yaxshi bufer vazifasini o‘taydi.
+                        </p>
+                    </details>
+
+                    <details class="group bg-beige-50 border border-beige-200 p-5">
+                        <summary class="flex justify-between items-center font-serif text-xl font-semibold text-charcoal cursor-pointer list-none">
+                            <span>Flakon ochilgandan keyin qancha vaqt saqlanadi?</span>
+                            <span class="text-gold-600 text-2xl group-open:rotate-45 transition">+</span>
+                        </summary>
+                        <p class="text-sm text-muted leading-relaxed mt-3 font-light">
+                            Mahsulotimizda agressiv sintetik parabenlar o‘rniga turp ildizi fermentidan olingan tabiiy konservant ishlatilgan. Shu sababli, yopiq holatda saqlash muddati 18 oy, flakon ochilgandan so‘ng esa 6 oy ichida ishlatish tavsiya etiladi. To‘g‘ridan-to‘g‘ri quyosh nuri tushmaydigan salqin joyda saqlang.
+                        </p>
+                    </details>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-beige-50 border-t border-beige-200 pt-16 pb-8 text-sm text-muted">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-beige-200">
+                <div>
+                    <a href="index.html" class="font-serif text-2xl tracking-[0.15em] font-semibold text-charcoal">
+                        AURELIA <span class="text-gold-500 font-normal">BOTANICA</span>
+                    </a>
+                    <p class="mt-4 text-xs leading-relaxed">
+                        Tabiiy o‘simlik ekstraktlari va zamonaviy dermatologiya yutuqlarini birlashtirgan premium kosmetika brendi. Teringiz salomatligi — bizning oliy maqsadimiz.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-serif text-lg font-semibold text-charcoal mb-4">Navigatsiya</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li><a href="index.html" class="hover:text-gold-600 transition">Bosh sahifa</a></li>
+                        <li><a href="catalog.html" class="hover:text-gold-600 transition">Mahsulotlar katalogi</a></li>
+                        <li><a href="product.html" class="hover:text-gold-600 transition">Bestseller zardob</a></li>
+                        <li><a href="about.html" class="hover:text-gold-600 transition">Biz haqimizda va Ingredientlar</a></li>
+                        <li><a href="blog.html" class="hover:text-gold-600 transition">Kosmetolog blogi va Aloqa</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-serif text-lg font-semibold text-charcoal mb-4">Mijozlar uchun</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li><a href="blog.html#faq" class="hover:text-gold-600 transition">Ko‘p beriladigan savollar (FAQ)</a></li>
+                        <li><a href="blog.html#consultation" class="hover:text-gold-600 transition">Bepul onlayn maslahat</a></li>
+                        <li><a href="about.html#quality" class="hover:text-gold-600 transition">Sifat sertifikatlari</a></li>
+                        <li><a href="#" class="hover:text-gold-600 transition">Yetkazib berish va to‘lov</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-serif text-lg font-semibold text-charcoal mb-4">Aloqa</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li>Toshkent sh., Mirzo Ulug‘bek tumani, Buyuk Ipak Yo‘li ko‘chasi, 42-uy</li>
+                        <li>Telefon: +998 (71) 200-45-67</li>
+                        <li>Email: info@aureliabotanica.uz</li>
+                        <li>Ish vaqti: Har kuni 09:00 – 21:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs">
+                <p>&copy; 2026 Aurelia Botanica. Barcha huquqlar himoyalangan.</p>
+                <div class="flex space-x-6 mt-4 sm:mt-0">
+                    <a href="#" class="hover:text-gold-600">Instagram</a>
+                    <a href="#" class="hover:text-gold-600">Telegram</a>
+                    <a href="#" class="hover:text-gold-600">YouTube</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- YON SAVATCHA -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-charcoal/50 backdrop-blur-xs" onclick="toggleCart()"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-beige-50 shadow-2xl flex flex-col justify-between p-6">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-beige-200">
+                    <h3 class="font-serif text-2xl font-semibold text-charcoal">Sizning savatchangiz</h3>
+                    <button onclick="toggleCart()" class="text-muted hover:text-charcoal text-2xl">&times;</button>
+                </div>
+                <div id="cart-items" class="mt-6 space-y-4 max-h-[60vh] overflow-y-auto">
+                    <p class="text-sm text-muted text-center py-10">Savatchangiz hozircha bo‘sh.</p>
+                </div>
+            </div>
+            <div class="border-t border-beige-200 pt-4">
+                <div class="flex justify-between text-base font-semibold text-charcoal mb-4">
+                    <span>Jami summa:</span>
+                    <span id="cart-total">0 so‘m</span>
+                </div>
+                <button onclick="checkout()" class="w-full gold-gradient text-white py-3.5 text-xs font-semibold uppercase tracking-widest hover:opacity-95 transition">
+                    Buyurtmani rasmiylashtirish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Mobil menyu
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Galereya rasmini almashtirish
+        function changeImage(src) {
+            document.getElementById('main-product-img').src = src;
+        }
+
+        // Hajm va narx holati
+        let currentSize = 30;
+        let currentPrice = 320000;
+        let currentQty = 1;
+
+        function selectSize(ml, price, note) {
+            currentSize = ml;
+            currentPrice = price;
+
+            // Tugmalar stilini yangilash
+            document.querySelectorAll('.size-btn').forEach(btn => {
+                btn.classList.remove('border-2', 'border-gold-500', 'bg-beige-100');
+                btn.classList.add('border', 'border-beige-300', 'bg-white');
+            });
+            const activeBtn = document.getElementById('size-' + ml);
+            activeBtn.classList.remove('border', 'border-beige-300', 'bg-white');
+            activeBtn.classList.add('border-2', 'border-gold-500', 'bg-beige-100');
+
+            // Narx va eslatmani yangilash
+            document.getElementById('product-price').textContent = price.toLocaleString('uz-UZ') + ' so‘m';
+            const perMl = Math.round(price / ml).toLocaleString('uz-UZ');
+            document.getElementById('product-price-per-ml').textContent = `1 ml narxi: ${perMl} so‘m • Omborda mavjud`;
+            document.getElementById('selected-size-note').textContent = note;
+        }
+
+        function updateQty(delta) {
+            currentQty += delta;
+            if (currentQty < 1) currentQty = 1;
+            document.getElementById('qty-display').textContent = currentQty;
+        }
+
+        // Savatcha funksional qismi
+        let cart = JSON.parse(localStorage.getItem('aurelia_cart')) || [];
+
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count');
+            const itemsEl = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            countEl.textContent = totalItems;
+
+            if (cart.length === 0) {
+                itemsEl.innerHTML = '<p class="text-sm text-muted text-center py-10">Savatchangiz hozircha bo‘sh.</p>';
+                totalEl.textContent = '0 so‘m';
+                return;
+            }
+
+            let totalPrice = 0;
+            itemsEl.innerHTML = cart.map((item, index) => {
+                totalPrice += item.price * item.qty;
+                return `
+                    <div class="flex items-center justify-between bg-white p-3.5 border border-beige-200">
+                        <div>
+                            <h4 class="font-serif font-semibold text-base text-charcoal">${item.name}</h4>
+                            <p class="text-xs text-muted">${item.price.toLocaleString('uz-UZ')} so‘m x ${item.qty}</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="changeCartQty(${index}, -1)" class="w-6 h-6 border border-beige-300 text-xs hover:bg-beige-100">-</button>
+                            <span class="text-xs font-medium">${item.qty}</span>
+                            <button onclick="changeCartQty(${index}, 1)" class="w-6 h-6 border border-beige-300 text-xs hover:bg-beige-100">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = totalPrice.toLocaleString('uz-UZ') + ' so‘m';
+            localStorage.setItem('aurelia_cart', JSON.stringify(cart));
+        }
+
+        function addCurrentProductToCart() {
+            const productName = `Aurelia Gold Hyaluronic Serum (${currentSize} ml)`;
+            const existing = cart.find(item => item.name === productName);
+            if (existing) {
+                existing.qty += currentQty;
+            } else {
+                cart.push({ name: productName, price: currentPrice, qty: currentQty });
+            }
+            updateCartUI();
+            toggleCart(true);
+        }
+
+        function changeCartQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function toggleCart(forceOpen = false) {
+            const drawer = document.getElementById('cart-drawer');
+            if (forceOpen) {
+                drawer.classList.remove('hidden');
+            } else {
+                drawer.classList.toggle('hidden');
+            }
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert("Savatchangiz bo‘sh!");
+                return;
+            }
+            alert("Buyurtmangiz qabul qilindi! Operatorimiz tez orada siz bilan bog‘lanadi.");
+            cart = [];
+            localStorage.removeItem('aurelia_cart');
+            updateCartUI();
+            toggleCart();
+        }
+
+        updateCartUI();
+    </script>
+</body>
+</html>

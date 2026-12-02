@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog va Aloqa | AURELIA BOTANICA — Kosmetolog Maslahatlari</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        beige: {
+                            50: '#FDFBF7',
+                            100: '#F7F3EB',
+                            200: '#EFE6D5',
+                            300: '#E2D2B5',
+                        },
+                        gold: {
+                            400: '#D4AF37',
+                            500: '#C5A059',
+                            600: '#A6823E',
+                        },
+                        charcoal: '#2C2A29',
+                        muted: '#6E6A67'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #2C2A29;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        h1, h2, h3, h4, .font-serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #C5A059 0%, #DFC07D 50%, #A6823E 100%);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-white">
+
+    <!-- Yuqori e'lonlar paneli -->
+    <div class="bg-charcoal text-beige-100 text-xs py-2.5 px-4 text-center tracking-widest uppercase">
+        O‘zbekiston bo‘ylab 500 000 so‘mdan yuqori xaridlarga bepul yetkazib berish | Har bir buyurtmaga 2 ta sinov namunasi sovg‘a!
+    </div>
+
+    <!-- Navigatsiya (Header) -->
+    <header class="sticky top-0 z-40 bg-beige-50/90 backdrop-blur-md border-b border-beige-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Mobil menyu tugmasi -->
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" class="text-charcoal hover:text-gold-500 focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Logotip -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="font-serif text-2xl sm:text-3xl tracking-[0.2em] font-semibold text-charcoal">
+                        AURELIA <span class="text-gold-500 font-normal">BOTANICA</span>
+                    </a>
+                </div>
+
+                <!-- Asosiy menyu -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-charcoal hover:text-gold-500 transition text-sm tracking-wider uppercase">Bosh sahifa</a>
+                    <a href="catalog.html" class="text-charcoal hover:text-gold-500 transition text-sm tracking-wider uppercase">Katalog</a>
+                    <a href="product.html" class="text-charcoal hover:text-gold-500 transition text-sm tracking-wider uppercase">Bestseller</a>
+                    <a href="about.html" class="text-charcoal hover:text-gold-500 transition text-sm tracking-wider uppercase">Biz haqimizda</a>
+                    <a href="blog.html" class="text-gold-600 font-medium text-sm tracking-wider uppercase border-b border-gold-500 pb-1">Blog va Aloqa</a>
+                </nav>
+
+                <!-- Savatcha -->
+                <div class="flex items-center space-x-5">
+                    <button onclick="toggleCart()" class="relative text-charcoal hover:text-gold-500 transition flex items-center space-x-1">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        <span id="cart-count" class="bg-gold-500 text-white text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobil menyu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-beige-50 border-b border-beige-200 px-4 pt-2 pb-6 space-y-3">
+            <a href="index.html" class="block py-2 text-charcoal text-sm uppercase tracking-wider">Bosh sahifa</a>
+            <a href="catalog.html" class="block py-2 text-charcoal text-sm uppercase tracking-wider">Katalog</a>
+            <a href="product.html" class="block py-2 text-charcoal text-sm uppercase tracking-wider">Bestseller</a>
+            <a href="about.html" class="block py-2 text-charcoal text-sm uppercase tracking-wider">Biz haqimizda</a>
+            <a href="blog.html" class="block py-2 text-gold-600 font-medium text-sm uppercase tracking-wider">Blog va Aloqa</a>
+        </div>
+    </header>
+
+    <!-- SAHIFA SARLAVHASI -->
+    <section class="bg-beige-100 py-16 border-b border-beige-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="text-gold-600 text-xs font-semibold tracking-[0.25em] uppercase">Ilmiy Jurnal va Mijozlarni Qo‘llab-quvvatlash</span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-semibold text-charcoal mt-3 mb-4">
+                Kosmetolog Blogi va Aloqa Markazi
+            </h1>
+            <p class="text-muted text-sm sm:text-base max-w-2xl mx-auto font-light leading-relaxed">
+                Teri parvarishi bo‘yicha chuqur dermatologik maqolalar, eng ko‘p beriladigan savollarga javoblar hamda shaxsiy kosmetologik maslahat olish imkoniyati.
+            </p>
+        </div>
+    </section>
+
+    <!-- 1. KOSMETOLOGDAN 3 TA KATTA MAQOLA (1300+ SO'Z) -->
+    <section class="py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+            
+            <!-- MAQOLA 1 -->
+            <article class="border-b border-beige-200 pb-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-8">
+                    <div class="lg:col-span-5 aspect-[4/3] bg-beige-100 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80" alt="Quyoshdan himoya va SPF qoidalari" class="w-full h-full object-cover">
+                    </div>
+                    <div class="lg:col-span-7">
+                        <span class="text-xs text-gold-600 uppercase tracking-widest font-semibold">Maqola №1 • Fotoqarish va Himoya</span>
+                        <h2 class="text-3xl sm:text-4xl font-serif font-semibold text-charcoal mt-2 mb-3 leading-tight">
+                            Markaziy Osiyo quyoshi ostida SPF: Nima uchun quyoshdan himoya kremi eng yaxshi anti-age vosita hisoblanadi?
+                        </h2>
+                        <p class="text-xs text-muted">Muallif: Dr. Saida Alimova • 15-Noyabr, 2026</p>
+                    </div>
+                </div>
+                <div class="space-y-4 text-charcoal/90 text-base leading-relaxed font-light">
+                    <p>
+                        O‘zbekiston yiliga 300 kundan ortiq quyoshli ob-havoga ega bo‘lgan o‘lka. Biz ko‘pincha quyosh nurini faqat yoz oylarida, plyajga borganda yoki tog‘ga chiqqanda xavfli deb o‘ylaymiz. Biroq zamonaviy dermatologiya fani shuni isbotladiki, terining muddatidan oldin qarishi, ajinlar tushishi, elastiklikning yo‘qolishi va pigment dog‘lar paydo bo‘lishining <strong>80 foizidan ortig‘i</strong> aynan ultrabinafsha (UV) nurlar ta’sirida yuzaga keladigan <em>fotoqarish</em> jarayoni bilan bog‘liq.
+                    </p>
+                    <p>
+                        Quyosh nurlari ikki asosiy spektrga bo‘linadi: <strong>UVB</strong> va <strong>UVA</strong>. UVB nurlari yozda faol bo‘lib, terining yuzaki qatlamiga ta’sir qiladi va quyoshda kuyishga (qizarishga) sabab bo‘ladi. UVA nurlari esa yilning barcha fasllarida — qishda ham, bulutli kunlarda ham, hatto deraza oynalari orqali ham bir xil kuch bilan o‘tadi. Ular terining chuqur dermis qatlamigacha yetib borib, yoshlik oqsillari bo‘lgan kollagen va elastin tolalarini parchalaydi. Shu bois, qimmatbaho peptidli yoki gialuronli zardoblardan foydalanib, ustidan SPF krem surtmaslik — xuddi yomg‘ir ostida soyabonsiz turib, kiyimni quritishga urinishdek samarasizdir.
+                    </p>
+                    <p>
+                        To‘g‘ri himoya uchun har kuni ertalabki parvarishning eng so‘nggi bosqichida "ikki barmoq qoidasi" (ko‘rsatkich va o‘rta barmoq uzunligicha miqdor) bo‘yicha keng spektrli SPF 30 yoki SPF 50+ kremini yuz va bo‘yin terisiga surtish lozim. Ayniqsa, sezgir va pigmentatsiyaga moyil teri egalari uchun mikronizatsiyalangan rux oksidi (Zinc Oxide) asosidagi mineral filtrli kremlar eng xavfsiz tanlovdir.
+                    </p>
+                </div>
+            </article>
+
+            <!-- MAQOLA 2 -->
+            <article class="border-b border-beige-200 pb-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-8">
+                    <div class="lg:col-span-5 aspect-[4/3] bg-beige-100 overflow-hidden lg:order-2">
+                        <img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=800&q=80" alt="Teri mikrobiomi va lipid to'sig'i" class="w-full h-full object-cover">
+                    </div>
+                    <div class="lg:col-span-7 lg:order-1">
+                        <span class="text-xs text-gold-600 uppercase tracking-widest font-semibold">Maqola №2 • Teri Fiziologiyasi</span>
+                        <h2 class="text-3xl sm:text-4xl font-serif font-semibold text-charcoal mt-2 mb-3 leading-tight">
+                            Teri mikrobiomi va lipid bareri: Ularni qanday qilib buzib qo‘yamiz va qanday tiklash mumkin?
+                        </h2>
+                        <p class="text-xs text-muted">Muallif: Malika Karimova, kimyogar-texnolog • 22-Noyabr, 2026</p>
+                    </div>
+                </div>
+                <div class="space-y-4 text-charcoal/90 text-base leading-relaxed font-light">
+                    <p>
+                        So‘nggi besh yil ichida jahon kosmetologiyasidagi eng katta kashfiyot — <strong>teri mikrobiomi</strong> konsepsiyasi bo‘ldi. Bizning terimiz yuzasida milliardlab foydali mikroorganizmlar yashaydi va ular terining o‘z lipid (yog‘) qatlami bilan birgalikda ko‘rinmas himoya qalqonini hosil qiladi. Agar ushbu qalqon sog‘lom bo‘lsa, teri namlikni yaxshi ushlab turadi, tashqi bakteriyalar va allergenlarni ichkariga kiritmaydi hamda o‘z-o‘zini tiklash qobiliyatini saqlab qoladi.
+                    </p>
+                    <p>
+                        Afsuski, ko‘pchilik "g‘ijirlaydigan darajada toza yuvish" (ishqoriy sovunlar, agressiv sulfatlar), qattiq skrablar, tarkibida spirt bo‘lgan losyonlar va kislotalarni nazoratsiz ishlatish orqali ushbu lipid barerini yemirib tashlaydi. Lipid to‘sig‘i shikastlanganda teri bir vaqtning o‘zida ham yog‘li, ham quruq bo‘lib qoladi; oddiy suv tekkanda ham achishish, qizarish va mayda toshmalar kuzatiladi.
+                    </p>
+                    <p>
+                        Shikastlangan teri barerini tiklash uchun kamida 4 haftalik "teri dietasi" zarur. Bunda barcha agressiv piling va skrablarni vaqtincha to‘xtatib, parvarishga fiziologik lipidlar — <strong>seramidlar (Ceramides), skvalan, xolesterin</strong> hamda prebiotiklarni kiritish kerak. Yuzni faqat pH 5.2–5.5 darajadagi yumshoq gellar bilan yuvish va kechqurun seramidli krem surtish orqali terining tabiiy immunitetini to‘liq qayta tiklash mumkin.
+                    </p>
+                </div>
+            </article>
+
+            <!-- MAQOLA 3 -->
+            <article>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-8">
+                    <div class="lg:col-span-5 aspect-[4/3] bg-beige-100 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=800&q=80" alt="Bakuchiol va Retinol taqqoslanishi" class="w-full h-full object-cover">
+                    </div>
+                    <div class="lg:col-span-7">
+                        <span class="text-xs text-gold-600 uppercase tracking-widest font-semibold">Maqola №3 • Zamonaviy Anti-Age</span>
+                        <h2 class="text-3xl sm:text-4xl font-serif font-semibold text-charcoal mt-2 mb-3 leading-tight">
+                            Bakuchiol yoki Retinol: Yoshartiruvchi parvarishda tabiatning yumshoq inqilobi
+                        </h2>
+                        <p class="text-xs text-muted">Muallif: Dr. Saida Alimova • 29-Noyabr, 2026</p>
+                    </div>
+                </div>
+                <div class="space-y-4 text-charcoal/90 text-base leading-relaxed font-light">
+                    <p>
+                        Uzoq yillar davomida retinol (Vitamin A) ajinlarga qarshi kurashishda oltin standart hisoblanib kelgan. Biroq retinolning jiddiy nojo‘ya ta’sirlari mavjud: u terida kuchli quruqlik, po‘st tashlash, qizarish ("retinoid dermatiti") keltirib chiqaradi, quyoshga sezgirlikni keskin oshiradi va homiladorlik hamda emizish davrida mutlaqo taqiqlanadi. Aynan shu sababli ko‘plab sezgir teri egalari undan foydalana olishmaydi.
+                    </p>
+                    <p>
+                        <strong>Bakuchiol</strong> — Hindiston va Sharqiy Osiyoda o‘sadigan <em>Psoralea corylifolia</em> (Babchi) o‘simligi urug‘idan ajratib olinadigan 100% tabiiy fitokimyoviy birikma bo‘lib, u retinolga munosib muqobil sifatida dermatologiyada haqiqiy inqilob yasadi. <em>British Journal of Dermatology</em> jurnalida chop etilgan klinik tadqiqotlar shuni ko‘rsatdiki, 12 hafta davomida bakuchiol qo‘llanilganda ajinlar chuqurligini kamaytirish va pigmentatsiyani ochartirish bo‘yicha natijalar retinol bilan bir xil bo‘lgan, ammo terining tirnash xususiyati deyarli nolga teng bo‘lgan.
+                    </p>
+                    <p>
+                        Bakuchiolning yana bir ustunligi shundaki, u yorug‘likda parchalanmaydi (fotostabil), shuning uchun uni nafaqat kechqurun, balki kunduzi ham ishlatish mumkin. Anor urug‘i moyi va Q10 koenzimi bilan boyitilgan bakuchiol eliksiri 25 yoshdan boshlab terining yoshligini saqlab qolish va mayda mimik chiziqlarning oldini olish uchun ideal tanlovdir.
+                    </p>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- 2. KO'P BERILADIGAN SAVOLLAR (FAQ) -->
+    <section id="faq" class="py-20 bg-beige-100/70 border-t border-b border-beige-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-gold-600 text-xs font-semibold tracking-[0.25em] uppercase">Yordam Markazi</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-semibold text-charcoal mt-2 mb-3">
+                    Ko‘p beriladigan savollar (FAQ)
+                </h2>
+                <p class="text-muted text-sm font-light">Buyurtma berish, yetkazib berish va mahsulotlardan foydalanish bo‘yicha asosiy ma’lumotlar.</p>
+            </div>
+
+            <div class="space-y-4">
+                <details class="group bg-white border border-beige-200 p-6" open>
+                    <summary class="flex justify-between items-center font-serif text-xl font-semibold text-charcoal cursor-pointer list-none">
+                        <span>Yetkazib berish xizmati qanday ishlaydi va qancha vaqt oladi?</span>
+                        <span class="text-gold-600 text-2xl group-open:rotate-45 transition">+</span>
+                    </summary>
+                    <p class="text-sm text-muted leading-relaxed mt-3 font-light">
+                        Toshkent shahri bo‘ylab buyurtmalar kuryer orqali 24 soat ichida (soat 15:00 gacha berilgan buyurtmalar o‘sha kunning o‘zida) yetkazib beriladi. O‘zbekistonning barcha viloyat markazlariga esa BTS yoki Fargo pochta xizmati orqali 2–3 ish kuni ichida yetkaziladi. 500 000 so‘mdan yuqori xaridlar uchun yetkazib berish mutlaqo bepul.
+                    </p>
+                </details>
+
+                <details class="group bg-white border border-beige-200 p-6">
+                    <summary class="flex justify-between items-center font-serif text-xl font-semibold text-charcoal cursor-pointer list-none">
+                        <span>Aurelia Botanica mahsulotlari homilador va emizikli ayollar uchun xavfsizmi?</span>
+                        <span class="text-gold-600 text-2xl group-open:rotate-45 transition">+</span>
+                    </summary>
+                    <p class="text-sm text-muted leading-relaxed mt-3 font-light">
+                        Ha, bizning barcha formulalarimiz tarkibida sintetik retinoidlar, gidroxinon, parabenlar, ftalatlar va agressiv efir moylari mavjud emas. Hatto yoshartiruvchi liniyamizda ham retinol o‘rniga o‘simlik bakuchioli ishlatilgan. Shunga qaramay, homiladorlik davrida organizm sezgirligi oshishi sababli yangi vositani qo‘llashdan oldin shifokoringiz bilan maslahatlashishni tavsiya etamiz.
+                    </p>
+                </details>
+
+                <details class="group bg-white border border-beige-200 p-6">
+                    <summary class="flex justify-between items-center font-serif text-xl font-semibold text-charcoal cursor-pointer list-none">
+                        <span>Mahsulotlarni sinab ko‘rish uchun probniklar (testerlar) bormi?</span>
+                        <span class="text-gold-600 text-2xl group-open:rotate-45 transition">+</span>
+                    </summary>
+                    <p class="text-sm text-muted leading-relaxed mt-3 font-light">
+                        Albatta! Har bir onlayn buyurtmaga biz teri turingizga mos keladigan 2 ta bepul sinov namunasini (sachet) qo‘shib beramiz. Shuningdek, Toshkentdagi barcha firmenniy do‘konlarimizda barcha 14 ta mahsulotning ochiq testerlari mavjud bo‘lib, ularni teringizga surtib ko‘rishingiz mumkin.
+                    </p>
+                </details>
+
+                <details class="group bg-white border border-beige-200 p-6">
+                    <summary class="flex justify-between items-center font-serif text-xl font-semibold text-charcoal cursor-pointer list-none">
+                        <span>To‘lovni qaysi usullar orqali amalga oshirish mumkin?</span>
+                        <span class="text-gold-600 text-2xl group-open:rotate-45 transition">+</span>
+                    </summary>
+                    <p class="text-sm text-muted leading-relaxed mt-3 font-light">
+                        Siz buyurtma berish vaqtida Payme, Click, Uzum Bank ilovalari orqali onlayn to‘lov qilishingiz yoki Toshkent shahrida buyurtmani qo‘lingizga olganingizdan so‘ng kuryerga naqd pul yoxud terminal orqali to‘lashingiz mumkin.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. MASLAHAT OLISH FORMASI VA DO'KON MANZILLARI -->
+    <section id="consultation" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Chap ustun: Kosmetologdan bepul maslahat olish formasi -->
+                <div class="lg:col-span-6 bg-beige-50 border border-beige-200 p-8 sm:p-10">
+                    <span class="text-gold-600 text-xs font-semibold tracking-[0.25em] uppercase">Shaxsiy Dastur</span>
+                    <h2 class="text-3xl sm:text-4xl font-serif font-semibold text-charcoal mt-2 mb-3">
+                        Kosmetologdan bepul onlayn maslahat oling
+                    </h2>
+                    <p class="text-muted text-sm font-light mb-8 leading-relaxed">
+                        Quyidagi qisqa anketani to‘ldiring. Bizning dermatolog-kosmetologimiz 2 soat ichida siz bilan Telegram yoki telefon orqali bog‘lanib, teringiz uchun individual parvarish sxemasini tuzib beradi.
+                    </p>
+
+                    <form id="consultation-form" onsubmit="submitConsultation(event)" class="space-y-5">
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-charcoal font-medium mb-1.5">Ismingiz *</label>
+                            <input type="text" required placeholder="Masalan: Nilufar" 
+                                   class="w-full bg-white border border-beige-300 px-4 py-3 text-sm focus:outline-none focus:border-gold-500">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-charcoal font-medium mb-1.5">Telefon yoki Telegram *</label>
+                                <input type="text" required placeholder="+998 90 123 45 67" 
+                                       class="w-full bg-white border border-beige-300 px-4 py-3 text-sm focus:outline-none focus:border-gold-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-charcoal font-medium mb-1.5">Yoshingiz</label>
+                                <input type="number" min="14" max="90" placeholder="28" 
+                                       class="w-full bg-white border border-beige-300 px-4 py-3 text-sm focus:outline-none focus:border-gold-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-charcoal font-medium mb-1.5">Teri turingizni belgilang</label>
+                            <select class="w-full bg-white border border-beige-300 px-4 py-3 text-sm focus:outline-none focus:border-gold-500">
+                                <option>Aniq bilmayman (Kosmetolog aniqlashiga yordam kerak)</option>
+                                <option>Quruq va suvsizlangan teri</option>
+                                <option>Yog‘li va teshiklari keng teri</option>
+                                <option>Aralash (T-zona yog‘li, yonoqlar quruq)</option>
+                                <option>Sezgir va qizarishga moyil teri</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-charcoal font-medium mb-1.5">Asosiy bezovta qilayotgan muammo yoki savolingiz</label>
+                            <textarea rows="3" placeholder="Masalan: Pigment dog‘larni ketkazish va qishda teri qurishining oldini olish uchun nima tavsiya qilasiz?" 
+                                      class="w-full bg-white border border-beige-300 px-4 py-3 text-sm focus:outline-none focus:border-gold-500"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full gold-gradient text-white py-4 text-xs font-semibold uppercase tracking-[0.2em] hover:opacity-95 transition">
+                            So‘rov yuborish
+                        </button>
+                    </form>
+
+                    <div id="consultation-success" class="hidden mt-6 p-4 bg-white border border-gold-500 text-sm text-charcoal">
+                        <p class="font-semibold text-gold-600 mb-1">Arizangiz muvaffaqiyatli qabul qilindi!</p>
+                        <p class="text-xs text-muted">Mutaxassisimiz ko‘rsatilgan raqam orqali tez orada siz bilan bog‘lanadi.</p>
+                    </div>
+                </div>
+
+                <!-- O'ng ustun: Do'kon manzillari va Aloqa ma'lumotlari -->
+                <div class="lg:col-span-6 flex flex-col justify-between space-y-8">
+                    <div>
+                        <span class="text-gold-600 text-xs font-semibold tracking-[0.25em] uppercase">Bizning Butiklarimiz</span>
+                        <h2 class="text-3xl sm:text-4xl font-serif font-semibold text-charcoal mt-2 mb-6">
+                            Do‘konlarimiz manzillari
+                        </h2>
+
+                        <div class="space-y-6">
+                            <!-- Filial 1 -->
+                            <div class="border border-beige-200 p-6 bg-beige-50/40">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h3 class="font-serif text-2xl font-semibold text-charcoal">1. Toshkent — Flagman Butik</h3>
+                                    <span class="text-[10px] uppercase tracking-widest bg-gold-500 text-white px-2.5 py-0.5">Asosiy</span>
+                                </div>
+                                <p class="text-sm text-charcoal/85 mb-1">Mirzo Ulug‘bek tumani, Buyuk Ipak Yo‘li ko‘chasi, 42-uy (Metro: Buyuk Ipak Yo‘li)</p>
+                                <p class="text-xs text-muted">Ish vaqti: Har kuni 09:00 – 21:00 • Tel: +998 (71) 200-45-67</p>
+                            </div>
+
+                            <!-- Filial 2 -->
+                            <div class="border border-beige-200 p-6 bg-beige-50/40">
+                                <h3 class="font-serif text-2xl font-semibold text-charcoal mb-2">2. Toshkent — Tashkent City Mall</h3>
+                                <p class="text-sm text-charcoal/85 mb-1">Shayxontohur tumani, Botir Zokirov ko‘chasi, 7-uy, 2-qavat (Botanika zonasi)</p>
+                                <p class="text-xs text-muted">Ish vaqti: Har kuni 10:00 – 22:00 • Tel: +998 (90) 987-65-43</p>
+                            </div>
+
+                            <!-- Filial 3 -->
+                            <div class="border border-beige-200 p-6 bg-beige-50/40">
+                                <h3 class="font-serif text-2xl font-semibold text-charcoal mb-2">3. Samarqand — Family Park Butik</h3>
+                                <p class="text-sm text-charcoal/85 mb-1">Samarqand sh., Narpay ko‘chasi, 76A-uy, 1-qavat</p>
+                                <p class="text-xs text-muted">Ish vaqti: Har kuni 10:00 – 21:00 • Tel: +998 (91) 555-12-34</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mijozlarni qo'llab-quvvatlash kanallari -->
+                    <div class="bg-charcoal text-beige-100 p-6 sm:p-8">
+                        <h4 class="font-serif text-2xl text-white mb-2">Tezkor aloqa markazi</h4>
+                        <p class="text-xs text-beige-300 font-light mb-4">
+                            Savollaringiz bormi? Bizga Telegram yoki telefon orqali murojaat qiling, mutaxassislarimiz 5 daqiqa ichida javob berishadi.
+                        </p>
+                        <div class="flex flex-wrap gap-4 text-xs uppercase tracking-widest">
+                            <a href="tel:+998712004567" class="border border-gold-400 text-gold-400 px-5 py-2.5 hover:bg-gold-400 hover:text-charcoal transition">
+                                +998 (71) 200-45-67
+                            </a>
+                            <a href="#" class="bg-white/10 text-white px-5 py-2.5 hover:bg-white/20 transition">
+                                Telegram: @aurelia_uz
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-beige-50 border-t border-beige-200 pt-16 pb-8 text-sm text-muted">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-beige-200">
+                <div>
+                    <a href="index.html" class="font-serif text-2xl tracking-[0.15em] font-semibold text-charcoal">
+                        AURELIA <span class="text-gold-500 font-normal">BOTANICA</span>
+                    </a>
+                    <p class="mt-4 text-xs leading-relaxed">
+                        Tabiiy o‘simlik ekstraktlari va zamonaviy dermatologiya yutuqlarini birlashtirgan premium kosmetika brendi. Teringiz salomatligi — bizning oliy maqsadimiz.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-serif text-lg font-semibold text-charcoal mb-4">Navigatsiya</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li><a href="index.html" class="hover:text-gold-600 transition">Bosh sahifa</a></li>
+                        <li><a href="catalog.html" class="hover:text-gold-600 transition">Mahsulotlar katalogi</a></li>
+                        <li><a href="product.html" class="hover:text-gold-600 transition">Bestseller zardob</a></li>
+                        <li><a href="about.html" class="hover:text-gold-600 transition">Biz haqimizda va Ingredientlar</a></li>
+                        <li><a href="blog.html" class="hover:text-gold-600 transition">Kosmetolog blogi va Aloqa</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-serif text-lg font-semibold text-charcoal mb-4">Mijozlar uchun</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li><a href="blog.html#faq" class="hover:text-gold-600 transition">Ko‘p beriladigan savollar (FAQ)</a></li>
+                        <li><a href="blog.html#consultation" class="hover:text-gold-600 transition">Bepul onlayn maslahat</a></li>
+                        <li><a href="about.html#quality" class="hover:text-gold-600 transition">Sifat sertifikatlari</a></li>
+                        <li><a href="#" class="hover:text-gold-600 transition">Yetkazib berish va to‘lov</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-serif text-lg font-semibold text-charcoal mb-4">Aloqa</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li>Toshkent sh., Mirzo Ulug‘bek tumani, Buyuk Ipak Yo‘li ko‘chasi, 42-uy</li>
+                        <li>Telefon: +998 (71) 200-45-67</li>
+                        <li>Email: info@aureliabotanica.uz</li>
+                        <li>Ish vaqti: Har kuni 09:00 – 21:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs">
+                <p>&copy; 2026 Aurelia Botanica. Barcha huquqlar himoyalangan.</p>
+                <div class="flex space-x-6 mt-4 sm:mt-0">
+                    <a href="#" class="hover:text-gold-600">Instagram</a>
+                    <a href="#" class="hover:text-gold-600">Telegram</a>
+                    <a href="#" class="hover:text-gold-600">YouTube</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- YON SAVATCHA -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-charcoal/50 backdrop-blur-xs" onclick="toggleCart()"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-beige-50 shadow-2xl flex flex-col justify-between p-6">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-beige-200">
+                    <h3 class="font-serif text-2xl font-semibold text-charcoal">Sizning savatchangiz</h3>
+                    <button onclick="toggleCart()" class="text-muted hover:text-charcoal text-2xl">&times;</button>
+                </div>
+                <div id="cart-items" class="mt-6 space-y-4 max-h-[60vh] overflow-y-auto">
+                    <p class="text-sm text-muted text-center py-10">Savatchangiz hozircha bo‘sh.</p>
+                </div>
+            </div>
+            <div class="border-t border-beige-200 pt-4">
+                <div class="flex justify-between text-base font-semibold text-charcoal mb-4">
+                    <span>Jami summa:</span>
+                    <span id="cart-total">0 so‘m</span>
+                </div>
+                <button onclick="checkout()" class="w-full gold-gradient text-white py-3.5 text-xs font-semibold uppercase tracking-widest hover:opacity-95 transition">
+                    Buyurtmani rasmiylashtirish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        function submitConsultation(e) {
+            e.preventDefault();
+            document.getElementById('consultation-form').reset();
+            document.getElementById('consultation-success').classList.remove('hidden');
+        }
+
+        let cart = JSON.parse(localStorage.getItem('aurelia_cart')) || [];
+
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count');
+            const itemsEl = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            countEl.textContent = totalItems;
+
+            if (cart.length === 0) {
+                itemsEl.innerHTML = '<p class="text-sm text-muted text-center py-10">Savatchangiz hozircha bo‘sh.</p>';
+                totalEl.textContent = '0 so‘m';
+                return;
+            }
+
+            let totalPrice = 0;
+            itemsEl.innerHTML = cart.map((item, index) => {
+                totalPrice += item.price * item.qty;
+                return `
+                    <div class="flex items-center justify-between bg-white p-3.5 border border-beige-200">
+                        <div>
+                            <h4 class="font-serif font-semibold text-base text-charcoal">${item.name}</h4>
+                            <p class="text-xs text-muted">${item.price.toLocaleString('uz-UZ')} so‘m x ${item.qty}</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="changeCartQty(${index}, -1)" class="w-6 h-6 border border-beige-300 text-xs hover:bg-beige-100">-</button>
+                            <span class="text-xs font-medium">${item.qty}</span>
+                            <button onclick="changeCartQty(${index}, 1)" class="w-6 h-6 border border-beige-300 text-xs hover:bg-beige-100">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = totalPrice.toLocaleString('uz-UZ') + ' so‘m';
+            localStorage.setItem('aurelia_cart', JSON.stringify(cart));
+        }
+
+        function changeCartQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function toggleCart(forceOpen = false) {
+            const drawer = document.getElementById('cart-drawer');
+            if (forceOpen) {
+                drawer.classList.remove('hidden');
+            } else {
+                drawer.classList.toggle('hidden');
+            }
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert("Savatchangiz bo‘sh!");
+                return;
+            }
+            alert("Buyurtmangiz qabul qilindi! Operatorimiz tez orada siz bilan bog‘lanadi.");
+            cart = [];
+            localStorage.removeItem('aurelia_cart');
+            updateCartUI();
+            toggleCart();
+        }
+
+        updateCartUI();
+    </script>
+</body>
+</html>

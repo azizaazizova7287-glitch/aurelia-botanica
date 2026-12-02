@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog | AURELIA BOTANICA — Tabiiy Kosmetika Kolleksiyasi</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        beige: {
+                            50: '#FDFBF7',
+                            100: '#F7F3EB',
+                            200: '#EFE6D5',
+                            300: '#E2D2B5',
+                        },
+                        gold: {
+                            400: '#D4AF37',
+                            500: '#C5A059',
+                            600: '#A6823E',
+                        },
+                        charcoal: '#2C2A29',
+                        muted: '#6E6A67'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #2C2A29;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        h1, h2, h3, h4, .font-serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #C5A059 0%, #DFC07D 50%, #A6823E 100%);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-white">
+
+    <!-- Yuqori e'lonlar paneli -->
+    <div class="bg-charcoal text-beige-100 text-xs py-2.5 px-4 text-center tracking-widest uppercase">
+        O‘zbekiston bo‘ylab 500 000 so‘mdan yuqori xaridlarga bepul yetkazib berish | Har bir buyurtmaga 2 ta sinov namunasi sovg‘a!
+    </div>
+
+    <!-- Navigatsiya (Header) -->
+    <header class="sticky top-0 z-40 bg-beige-50/90 backdrop-blur-md border-b border-beige-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Mobil menyu tugmasi -->
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" class="text-charcoal hover:text-gold-500 focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Logotip -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="font-serif text-2xl sm:text-3xl tracking-[0.2em] font-semibold text-charcoal">
+                        AURELIA <span class="text-gold-500 font-normal">BOTANICA</span>
+                    </a>
+                </div>
+
+                <!-- Asosiy menyu -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-charcoal hover:text-gold-500 transition text-sm tracking-wider uppercase">Bosh sahifa</a>
+                    <a href="catalog.html" class="text-gold-600 font-medium text-sm tracking-wider uppercase border-b border-gold-500 pb-1">Katalog</a>
+                    <a href="product.html" class="text-charcoal hover:text-gold-500 transition text-sm tracking-wider uppercase">Bestseller</a>
+                    <a href="about.html" class="text-charcoal hover:text-gold-500 transition text-sm tracking-wider uppercase">Biz haqimizda</a>
+                    <a href="blog.html" class="text-charcoal hover:text-gold-500 transition text-sm tracking-wider uppercase">Blog va Aloqa</a>
+                </nav>
+
+                <!-- Savatcha -->
+                <div class="flex items-center space-x-5">
+                    <button onclick="toggleCart()" class="relative text-charcoal hover:text-gold-500 transition flex items-center space-x-1">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        <span id="cart-count" class="bg-gold-500 text-white text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobil menyu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-beige-50 border-b border-beige-200 px-4 pt-2 pb-6 space-y-3">
+            <a href="index.html" class="block py-2 text-charcoal text-sm uppercase tracking-wider">Bosh sahifa</a>
+            <a href="catalog.html" class="block py-2 text-gold-600 font-medium text-sm uppercase tracking-wider">Katalog</a>
+            <a href="product.html" class="block py-2 text-charcoal text-sm uppercase tracking-wider">Bestseller</a>
+            <a href="about.html" class="block py-2 text-charcoal text-sm uppercase tracking-wider">Biz haqimizda</a>
+            <a href="blog.html" class="block py-2 text-charcoal text-sm uppercase tracking-wider">Blog va Aloqa</a>
+        </div>
+    </header>
+
+    <!-- SAHIFA SARLAVHASI (PAGE HEADER) -->
+    <section class="bg-beige-100 py-16 border-b border-beige-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <nav class="text-xs text-muted uppercase tracking-widest mb-4">
+                <a href="index.html" class="hover:text-gold-600">Bosh sahifa</a> <span class="mx-2">/</span> <span class="text-charcoal">To‘liq katalog</span>
+            </nav>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-semibold text-charcoal mb-4">
+                Botanik Parvarish Kolleksiyasi
+            </h1>
+            <p class="text-muted text-sm sm:text-base max-w-2xl mx-auto font-light leading-relaxed">
+                Har bir mahsulotimiz terining tabiiy fiziologiyasini chuqur o‘rganish asosida yaratilgan. Teringiz turi va vazifasiga ko‘ra o‘zingizga mos formulani tanlang.
+            </p>
+        </div>
+    </section>
+
+    <!-- FILTR VA MAHSULOTLAR BO'LIMI -->
+    <section class="py-12 lg:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Filtrlar paneli -->
+            <div class="bg-white border border-beige-200 p-6 mb-10">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
+                    <!-- Kategoriya filtri -->
+                    <div>
+                        <label for="filter-category" class="block text-xs uppercase tracking-widest text-muted font-semibold mb-2">
+                            Parvarish bosqichi (Kategoriya)
+                        </label>
+                        <select id="filter-category" onchange="applyFilters()" class="w-full bg-beige-50 border border-beige-300 px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-gold-500">
+                            <option value="all">Barcha kategoriyalar (14)</option>
+                            <option value="tozalash">Tozalash va Tonizatsiya</option>
+                            <option value="zardob">Faol Zardoblar (Serumlar)</option>
+                            <option value="krem">Namlantiruvchi va Tiklovchi Kremlar</option>
+                            <option value="maxsus">Maxsus Parvarish (Niqob, Ko‘z atrofi, SPF)</option>
+                        </select>
+                    </div>
+
+                    <!-- Teri turi filtri -->
+                    <div>
+                        <label for="filter-skin" class="block text-xs uppercase tracking-widest text-muted font-semibold mb-2">
+                            Teri turi bo‘yicha saralash
+                        </label>
+                        <select id="filter-skin" onchange="applyFilters()" class="w-full bg-beige-50 border border-beige-300 px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-gold-500">
+                            <option value="all">Barcha teri turlari uchun</option>
+                            <option value="quruq">Quruq va suvsizlangan teri</option>
+                            <option value="yogli">Yog‘li va muammoli teri</option>
+                            <option value="aralash">Aralash (Kombinatsiyalashgan) teri</option>
+                            <option value="sezgir">Sezgir va kuperozga moyil teri</option>
+                        </select>
+                    </div>
+
+                    <!-- Natijalar soni va tozalash -->
+                    <div class="flex items-center justify-between md:justify-end space-x-4">
+                        <span id="product-counter" class="text-xs text-muted uppercase tracking-wider">14 ta mahsulot ko‘rsatilmoqda</span>
+                        <button onclick="resetFilters()" class="text-xs text-gold-600 underline hover:text-charcoal uppercase tracking-wider font-medium">
+                            Filtrni tozalash
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mahsulotlar ro'yxati (14 ta mahsulot JS orqali chiziladi) -->
+            <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Dinamik ravishda to'ldiriladi -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- KOSMETIKANI TO'G'RI TANLASH BO'YICHA BATAFSIL MAQOLA (1000+ SO'Z) -->
+    <article class="py-20 bg-white border-t border-beige-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-gold-600 text-xs font-semibold tracking-[0.25em] uppercase">Ekspert Qo‘llanmasi</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-semibold text-charcoal mt-3 mb-5 leading-tight">
+                    Kosmetikani ilmiy asosda to‘g‘ri tanlash: Teringiz tilini tushunish san’ati
+                </h2>
+                <p class="text-xs text-muted uppercase tracking-widest">
+                    Muallif: Dr. Saida Alimova, Aurelia Botanica bosh dermatolog-kosmetologi • O‘qish vaqti: 7 daqiqa
+                </p>
+            </div>
+
+            <div class="space-y-6 text-charcoal/90 text-base leading-relaxed font-light">
+                <p class="first-letter:text-5xl first-letter:font-serif first-letter:text-gold-600 first-letter:float-left first-letter:mr-3 first-letter:leading-none">
+                    Zamonaviy go‘zallik sanoatida har yili minglab yangi vositalar taqdim etiladi, biroq ko‘pchilik ayollar va erkaklar haligacha o‘z javonlaridagi o‘nlab flakonlar orasidan aynan o‘z terisiga mos keladiganini topa olmay qiynalishadi. Buning asosiy sababi shundaki, biz ko‘pincha mahsulotni dugonamizning tavsiyasi, chiroyli qadoq yoki ijtimoiy tarmoqlardagi reklama ta’sirida xarid qilamiz. Aslida esa, teri parvarishi — bu aniq biokimyoviy va fiziologik jarayon bo‘lib, bitta vosita bir insonga mo‘jizaviy natija bersa, boshqa bir insonda allergik reaksiya yoki yallig‘lanish keltirib chiqarishi mumkin. Ushbu qo‘llanmada biz kosmetikani xatosiz tanlashning oltin qoidalarini batafsil ko‘rib chiqamiz.
+                </p>
+
+                <h3 class="text-2xl sm:text-3xl font-serif font-semibold text-charcoal pt-4">
+                    1. Teri turi va terining vaqtinchalik holatini farqlash
+                </h3>
+                <p>
+                    Kosmetika tanlashdagi eng keng tarqalgan xato — <strong>teri turi</strong> (genetik jihatdan berilgan va umr davomida deyarli o‘zgarmaydigan xususiyat) bilan <strong>terining holatini</strong> (mavsum, stress, noto‘g‘ri ovqatlanish yoki agressiv muolajalar natijasida yuzaga keladigan vaqtinchalik o‘zgarish) adashtirib yuborishdir. Masalan, tabiatdan yog‘li teriga ega inson qishda isitish tizimlari ta’sirida yoki spirtli losyonlardan ko‘p foydalanish oqibatida terisida quruqlik va po‘st tashlashni sezishi mumkin. Bu uning terisi "quruq" bo‘lib qolganini anglatmaydi; bu uning <em>yog‘li, ammo suvsizlangan (degidratatsiyaga uchragan)</em> teriga aylanganidan dalolat beradi.
+                </p>
+                <p>
+                    Agar bunday vaziyatda siz yog‘li teri uchun mo‘ljallangan qattiq gellar o‘rniga o‘ta yog‘li oziqlantiruvchi krem sotib olsangiz, teri teshiklari tiqilib qoladi va komedonlar paydo bo‘ladi. Aksincha, sizga yog‘siz, ammo namlikni tutib turuvchi gialuron kislotasi, pantenol va beta-glyukan asosidagi yengil zardoblar kerak bo‘ladi. Teri turingizni aniq bilish uchun yuzingizni yumshoq gel bilan yuving, hech narsa surtmasdan 40 daqiqa kuting va oynaga qarang: agar faqat peshona va burun yaltirasa — teringiz aralash; butun yuzda yaltirash bo‘lsa — yog‘li; tortishish va xiralik sezilsa — quruq teri hisoblanadi.
+                </p>
+
+                <h3 class="text-2xl sm:text-3xl font-serif font-semibold text-charcoal pt-4">
+                    2. Tarkib ro‘yxatini (INCI) o‘qish sirlari
+                </h3>
+                <p>
+                    Har bir kosmetik mahsulotning orqa tomonida xalqaro standart bo‘yicha <strong>INCI (International Nomenclature of Cosmetic Ingredients)</strong> ro‘yxati keltiriladi. Ushbu ro‘yxatdagi tarkibiy qismlar ularning formuladagi ulushiga qarab kamayish tartibida joylashtiriladi. Ya’ni, birinchi 5–7 ta o‘rinda turgan komponentlar mahsulotning asosiy bazasini tashkil qiladi va uning haqiqiy samaradorligini belgilaydi. Agar qadoqning old tomonida "Atirgul ekstrakti va Vitamin C bilan" deb katta harflar bilan yozilgan bo‘lsa-yu, lekin tarkib ro‘yxatining eng oxirida (konservantlardan ham keyin) turgan bo‘lsa, demak, bu komponent formulada atigi 0.01% miqdorda mavjud va u shunchaki marketing uchun qo‘shilgan.
+                </p>
+                <p>
+                    Aurelia Botanica laboratoriyasida biz "shaffof formula" tamoyiliga amal qilamiz: agar mahsulotimizni "Niatsinamidli" yoki "Seramidli" deb atasak, bu faol moddalar klinik jihatdan isbotlangan ishchi konsentratsiyada (masalan, niatsinamid 4–5%, gialuron kislotasi 1.5–2%, barqaror Vitamin C 10–15%) qo‘shiladi. Shuningdek, tarkibda teri mikrobiomini buzadigan agressiv sulfatlar (SLS/SLES), quritadigan oddiy spirtlar (Alcohol Denat) va sun’iy xushbo‘ylantiruvchilar yo‘qligiga e’tibor bering.
+                </p>
+
+                <h3 class="text-2xl sm:text-3xl font-serif font-semibold text-charcoal pt-4">
+                    3. Minimalistik parvarishning 4 oltin bosqichi
+                </h3>
+                <p>
+                    Ko‘p bosqichli murakkab sxemalar har doim ham yaxshi natija bermaydi. Aksincha, bir vaqtning o‘zida 7–8 xil mahsulotni qatlamlab surtish terining nafas olishini qiyinlashtiradi va faol moddalarning o‘zaro ziddiyatga kirishishiga sabab bo‘ladi. Dermatologlar nuqtai nazaridan, sog‘lom va yorqin teri uchun atigi to‘rtta asosiy bosqich kifoya qiladi:
+                </p>
+                <ul class="list-disc pl-6 space-y-2 text-charcoal/85">
+                    <li><strong>1-bosqich: Fiziologik tozalash.</strong> Terining tabiiy kislota-ishqor muvozanati (pH 5.2–5.5) buzilmasligi kerak. Ishqoriy sovunlar terining himoya mantiyasini yuvib yuboradi, uni tiklash uchun esa teriga 6 soatgacha vaqt kerak bo‘ladi. Shuning uchun aminokislotalar yoki yumshoq o‘simlik sirt-faol moddalariga asoslangan gellarni tanlang.</li>
+                    <li><strong>2-bosqich: Tonizatsiya va namlik o‘tkazuvchanlik.</strong> Zamonaviy toniklar terini artish uchun emas, balki suv tarkibidagi qattiq tuzlarni neytrallash va keyingi surtiladigan zardoblarning teriga chuqurroq kirishi uchun "o‘tkazgich" vazifasini bajaradi.</li>
+                    <li><strong>3-bosqich: Maqsadli faol zardob (Serum).</strong> Bu bosqich terining aniq bir muammosini hal qilishga qaratiladi: namlantirish uchun gialuron kislotasi, pigmentatsiya va charchoq izlariga qarshi Vitamin C yoki za’faron, ajinlar va elastiklikni tiklash uchun peptidlar hamda bakuchiol tanlanadi.</li>
+                    <li><strong>4-bosqich: Lipid to‘sig‘ini muhrlash va UV-himoya.</strong> Zardob tarkibidagi namlik havoga bug‘lanib ketmasligi uchun ustidan albatta krem surtilishi shart. Kunduzgi parvarish esa yilning barcha fasllarida (hatto bulutli kunlarda ham) keng spektrli quyoshdan himoya vositasi (SPF 30 yoki 50) bilan yakunlanishi lozim, chunki ultrabinafsha nurlar terining erta qarishining 80% sababchisidir.</li>
+                </ul>
+
+                <h3 class="text-2xl sm:text-3xl font-serif font-semibold text-charcoal pt-4">
+                    4. Yangi mahsulotni parvarishga kiritish madaniyati
+                </h3>
+                <p>
+                    Eng tabiiy va qimmatbaho o‘simlik ekstraktlari ham individual o‘zlashtira olmaslik xususiyatiga ega bo‘lishi mumkin. Shu bois, yangi vositani xarid qilganingizda uni darhol butun yuzingizga surtishdan oldin <strong>"patch-test"</strong> o‘tkazing: ozgina miqdordagi mahsulotni quloq orqasiga yoki bilakning ichki qismiga surtib, 24 soat kuting. Agar qizarish, qichishish yoki toshma kuzatilmasa, mahsulotni bemalol yuz terisiga qo‘llashingiz mumkin.
+                </p>
+                <p>
+                    Bundan tashqari, bir vaqtning o‘zida butun kosmetik javoningizni yangilamang. Har bir yangi mahsulotni 5–7 kunlik oraliq bilan kiriting. Shunda teringiz qaysi vositaga qanday javob berayotganini aniq kuzata olasiz. Esda tuting: teri hujayralarining to‘liq yangilanish sikli yoshga qarab 28 kundan 45 kungacha davom etadi. Shuning uchun tanlangan kosmetikaning haqiqiy samarasini baholash uchun unga kamida bir oylik muntazam imkoniyat bering. Sabr, tizimlilik va to‘g‘ri tanlangan botanik formulalar teringizga tabiiy salomatlik va takrorlanmas jilo bag‘ishlaydi.
+                </p>
+            </div>
+        </div>
+    </article>
+
+    <!-- FOOTER -->
+    <footer class="bg-beige-50 border-t border-beige-200 pt-16 pb-8 text-sm text-muted">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-beige-200">
+                <div>
+                    <a href="index.html" class="font-serif text-2xl tracking-[0.15em] font-semibold text-charcoal">
+                        AURELIA <span class="text-gold-500 font-normal">BOTANICA</span>
+                    </a>
+                    <p class="mt-4 text-xs leading-relaxed">
+                        Tabiiy o‘simlik ekstraktlari va zamonaviy dermatologiya yutuqlarini birlashtirgan premium kosmetika brendi. Teringiz salomatligi — bizning oliy maqsadimiz.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-serif text-lg font-semibold text-charcoal mb-4">Navigatsiya</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li><a href="index.html" class="hover:text-gold-600 transition">Bosh sahifa</a></li>
+                        <li><a href="catalog.html" class="hover:text-gold-600 transition">Mahsulotlar katalogi</a></li>
+                        <li><a href="product.html" class="hover:text-gold-600 transition">Bestseller zardob</a></li>
+                        <li><a href="about.html" class="hover:text-gold-600 transition">Biz haqimizda va Ingredientlar</a></li>
+                        <li><a href="blog.html" class="hover:text-gold-600 transition">Kosmetolog blogi va Aloqa</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-serif text-lg font-semibold text-charcoal mb-4">Mijozlar uchun</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li><a href="blog.html#faq" class="hover:text-gold-600 transition">Ko‘p beriladigan savollar (FAQ)</a></li>
+                        <li><a href="blog.html#consultation" class="hover:text-gold-600 transition">Bepul onlayn maslahat</a></li>
+                        <li><a href="about.html#quality" class="hover:text-gold-600 transition">Sifat sertifikatlari</a></li>
+                        <li><a href="#" class="hover:text-gold-600 transition">Yetkazib berish va to‘lov</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-serif text-lg font-semibold text-charcoal mb-4">Aloqa</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li>Toshkent sh., Mirzo Ulug‘bek tumani, Buyuk Ipak Yo‘li ko‘chasi, 42-uy</li>
+                        <li>Telefon: +998 (71) 200-45-67</li>
+                        <li>Email: info@aureliabotanica.uz</li>
+                        <li>Ish vaqti: Har kuni 09:00 – 21:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs">
+                <p>&copy; 2026 Aurelia Botanica. Barcha huquqlar himoyalangan.</p>
+                <div class="flex space-x-6 mt-4 sm:mt-0">
+                    <a href="#" class="hover:text-gold-600">Instagram</a>
+                    <a href="#" class="hover:text-gold-600">Telegram</a>
+                    <a href="#" class="hover:text-gold-600">YouTube</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- YON SAVATCHA -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-charcoal/50 backdrop-blur-xs" onclick="toggleCart()"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-beige-50 shadow-2xl flex flex-col justify-between p-6">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-beige-200">
+                    <h3 class="font-serif text-2xl font-semibold text-charcoal">Sizning savatchangiz</h3>
+                    <button onclick="toggleCart()" class="text-muted hover:text-charcoal text-2xl">&times;</button>
+                </div>
+                <div id="cart-items" class="mt-6 space-y-4 max-h-[60vh] overflow-y-auto">
+                    <p class="text-sm text-muted text-center py-10">Savatchangiz hozircha bo‘sh.</p>
+                </div>
+            </div>
+            <div class="border-t border-beige-200 pt-4">
+                <div class="flex justify-between text-base font-semibold text-charcoal mb-4">
+                    <span>Jami summa:</span>
+                    <span id="cart-total">0 so‘m</span>
+                </div>
+                <button onclick="checkout()" class="w-full gold-gradient text-white py-3.5 text-xs font-semibold uppercase tracking-widest hover:opacity-95 transition">
+                    Buyurtmani rasmiylashtirish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Mobil menyu
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // 14 ta mahsulot ma'lumotlar bazasi (tarkibi va vazifasi bilan)
+        const products = [
+            {
+                id: 1,
+                name: "Aurelia Gold Hyaluronic Serum",
+                category: "zardob",
+                categoryLabel: "Faol Zardob • 30 ml",
+                skinTypes: ["quruq", "aralash", "sezgir"],
+                skinLabel: "Quruq, aralash va sezgir teri",
+                price: 320000,
+                badge: "Bestseller",
+                img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80",
+                ingredients: "3 xil molekulyar gialuron kislotasi (2%), 24K kolloid oltin, Pantenol (B5), Betain.",
+                purpose: "Terining chuqur va yuza qatlamlarini 24 soat davomida intensiv namlantiradi, suvsizlanish chiziqlarini tekislaydi va elastiklikni oshiradi."
+            },
+            {
+                id: 2,
+                name: "Velvet Chamomile Cleanser",
+                category: "tozalash",
+                categoryLabel: "Tozalash • 150 ml",
+                skinTypes: ["quruq", "sezgir", "aralash"],
+                skinLabel: "Barcha, ayniqsa sezgir teri",
+                price: 210000,
+                badge: "",
+                img: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=600&q=80",
+                ingredients: "Moychechak gidrolati, Suli aminokislotalari, Bisabolol, O‘simlik glitserini.",
+                purpose: "Terining tabiiy pH 5.4 muvozanatini buzmasdan kundalik kirlar, chang va yengil makiyajni yumshoq tozalaydi, qizarishni bosadi."
+            },
+            {
+                id: 3,
+                name: "Barrier Restore Ceramide Cream",
+                category: "krem",
+                categoryLabel: "Tiklovchi Krem • 50 ml",
+                skinTypes: ["quruq", "sezgir"],
+                skinLabel: "Quruq va shikastlangan teri",
+                price: 360000,
+                badge: "Yangi",
+                img: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=600&q=80",
+                ingredients: "Seramidlar kompleksi (NP, AP, EOP), Zaytun skvalani, Organik shi yog‘i, Xolesterin.",
+                purpose: "Buzilgan lipid to‘sig‘ini qayta quradi, sovuq shamol va quruq havodan himoya qiladi, po‘st tashlash va qichishishni to‘xtatadi."
+            },
+            {
+                id: 4,
+                name: "Saffron & Vitamin C Radiance Drops",
+                category: "zardob",
+                categoryLabel: "Antioksidant Zardob • 30 ml",
+                skinTypes: ["aralash", "yogli", "quruq"],
+                skinLabel: "Xira va pigmentatsiyaga moyil teri",
+                price: 390000,
+                badge: "Top",
+                img: "https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=600&q=80",
+                ingredients: "3-O-Etil Askorbin kislotasi (15%), Tog‘ za’faroni ekstrakti, Ferul kislotasi, Vitamin E.",
+                purpose: "Erkin radikallarni neytrallaydi, quyosh va akne izidan qolgan dog‘larni ochartiradi, kollagen sintezini rag‘batlantiradi."
+            },
+            {
+                id: 5,
+                name: "Damask Rose Balancing Mist",
+                category: "tozalash",
+                categoryLabel: "Tonik-Mist • 100 ml",
+                skinTypes: ["yogli", "aralash", "sezgir"],
+                skinLabel: "Barcha teri turlari uchun",
+                price: 195000,
+                badge: "",
+                img: "https://images.unsplash.com/photo-1570194065650-d99fb4b38b15?auto=format&fit=crop&w=600&q=80",
+                ingredients: "100% Damashq atirguli distillyati, Niatsinamid (3%), Allantoin, Aloe vera sharbati.",
+                purpose: "Yuvinishdan keyin terini darhol tinchlantiradi, teshiklarni toraytiradi va keyingi parvarish vositalarining so‘rilishini tezlashtiradi."
+            },
+            {
+                id: 6,
+                name: "Silk Peptide Eye Contour",
+                category: "maxsus",
+                categoryLabel: "Ko‘z atrofi kremi • 15 ml",
+                skinTypes: ["quruq", "aralash", "sezgir"],
+                skinLabel: "Barcha teri turlari uchun",
+                price: 285000,
+                badge: "",
+                img: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=600&q=80",
+                ingredients: "Mis tripeptidi-1, Tabiiy kofein (2%), Ot kashtani ekstrakti, Bodom moyi.",
+                purpose: "Ertalabki shish va ko‘z ostidagi qora doiralarni kamaytiradi, nozik terini zichlashtirib, mimik ajinlarni yumshatadi."
+            },
+            {
+                id: 7,
+                name: "Pomegranate & Bakuchiol Night Oil",
+                category: "zardob",
+                categoryLabel: "Tungi Eliksir • 30 ml",
+                skinTypes: ["quruq", "aralash"],
+                skinLabel: "Quruq va yetuk teri uchun",
+                price: 410000,
+                badge: "Bestseller",
+                img: "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=600&q=80",
+                ingredients: "Bakuchiol (1.5%), Sovuq siqilgan anor urug‘i moyi, Na’matak moyi, Q10 koenzimi.",
+                purpose: "Retinolning tabiiy o‘simlik muqobili sifatida terini tirnash xususiyatisiz yangilaydi, tunda chuqur oziqlantiradi va yoshartiradi."
+            },
+            {
+                id: 8,
+                name: "Invisible Mineral Shield SPF 50+",
+                category: "maxsus",
+                categoryLabel: "Quyoshdan Himoya • 50 ml",
+                skinTypes: ["yogli", "aralash", "sezgir", "quruq"],
+                skinLabel: "Barcha teri turlari uchun",
+                price: 275000,
+                badge: "Zaruriy",
+                img: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=600&q=80",
+                ingredients: "Mikronizatsiyalangan rux oksidi, Osiyo sentellasi, Yashil choy polifenollari.",
+                purpose: "UVA va UVB nurlaridan maksimal himoya qiladi, fotoqarish va pigmentatsiyaning oldini oladi, yuzda oq iz qoldirmaydi."
+            },
+            {
+                id: 9,
+                name: "Niacinamide & Zinc Purifying Gel",
+                category: "krem",
+                categoryLabel: "Yengil Gel-Krem • 50 ml",
+                skinTypes: ["yogli", "aralash"],
+                skinLabel: "Yog‘li va muammoli teri",
+                price: 295000,
+                badge: "",
+                img: "https://images.unsplash.com/photo-1629198688000-71f23e745b6e?auto=format&fit=crop&w=600&q=80",
+                ingredients: "Niatsinamid (5%), Sink PCA (1%), Bambuk suvi, BHA (Tabiiy tol po‘stlog‘i ekstrakti).",
+                purpose: "Ortiqcha teri yog‘i ajralishini nazorat qiladi, yaltirashni bartaraf etadi, yallig‘lanishlarni quritmasdan davolaydi."
+            },
+            {
+                id: 10,
+                name: "Centella Calming Recovery Serum",
+                category: "zardob",
+                categoryLabel: "Tinchlantiruvchi Zardob • 30 ml",
+                skinTypes: ["sezgir", "quruq", "yogli"],
+                skinLabel: "Sezgir va kuperozli teri",
+                price: 340000,
+                badge: "",
+                img: "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=600&q=80",
+                ingredients: "Osiyo sentellasi (70% ekstrakt), Madecassoside, Beta-glyukan, Yashil choy.",
+                purpose: "Teri qizarishi va issiqlik hissini 15 daqiqada kamaytiradi, kapillyar devorlarini mustahkamlaydi va tiklanishni tezlashtiradi."
+            },
+            {
+                id: 11,
+                name: "Botanical Cleansing Balm",
+                category: "tozalash",
+                categoryLabel: "Gidrofil Balzam • 80 ml",
+                skinTypes: ["quruq", "aralash", "yogli", "sezgir"],
+                skinLabel: "Barcha teri turlari uchun",
+                price: 260000,
+                badge: "",
+                img: "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=600&q=80",
+                ingredients: "Uzum danagi moyi, O‘rik mag‘zi moyi, Vitamin E, Tabiiy o‘simlik emulsifikatori.",
+                purpose: "Suvga chidamli makiyaj, SPF kremlar va teshiklar ichidagi qora nuqtalarni eritib, suv tekkanda yengil sutga aylanadi."
+            },
+            {
+                id: 12,
+                name: "White Clay & Honey Detox Mask",
+                category: "maxsus",
+                categoryLabel: "Tozalovchi Niqob • 75 ml",
+                skinTypes: ["yogli", "aralash"],
+                skinLabel: "Yog‘li va aralash teri",
+                price: 245000,
+                badge: "",
+                img: "https://images.unsplash.com/photo-1567721913486-6585f069b332?auto=format&fit=crop&w=600&q=80",
+                ingredients: "Fransuz kaolin (oq) gili, Tog‘ asali ekstrakti, Propolis, Allantoin.",
+                purpose: "Teshiklarni chuqur tozalaydi, ortiqcha sebum va toksinlarni o‘ziga tortadi, shu bilan birga asal hisobiga terini quritmaydi."
+            },
+            {
+                id: 13,
+                name: "PHA Gentle Exfoliating Toner",
+                category: "tozalash",
+                categoryLabel: "Yumshoq Kislotali Tonik • 120 ml",
+                skinTypes: ["yogli", "aralash", "sezgir"],
+                skinLabel: "Barcha, hatto sezgir teri",
+                price: 255000,
+                badge: "",
+                img: "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=600&q=80",
+                ingredients: "Glyukonolakton (PHA 4%), Laktobion kislotasi, Anjir ekstrakti, Gialuron.",
+                purpose: "O‘lik hujayralarni terini tirnamasdan va quyoshga sezgirlikni oshirmasdan ehtiyotkorona yangilaydi, teri relefini tekislaydi."
+            },
+            {
+                id: 14,
+                name: "Royal Almond & Peptide Night Mask",
+                category: "maxsus",
+                categoryLabel: "Tungi Niqob • 60 ml",
+                skinTypes: ["quruq", "aralash", "sezgir"],
+                skinLabel: "Quruq va charchagan teri",
+                price: 350000,
+                badge: "Cheklangan",
+                img: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=600&q=80",
+                ingredients: "Shirin bodom suti, Palmitoyl Tripeptide-5, Skvalan, Lavanda gidrolati.",
+                purpose: "Uyqu davomida terini intensiv qayta tiklaydi, ertalab yuzga dam olgan, silliq va tiniq ko‘rinish beradi."
+            }
+        ];
+
+        function renderProducts(list) {
+            const grid = document.getElementById('catalog-grid');
+            const counter = document.getElementById('product-counter');
+            counter.textContent = `${list.length} ta mahsulot ko‘rsatilmoqda`;
+
+            if (list.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-16 bg-white border border-beige-200">
+                        <p class="font-serif text-2xl text-charcoal mb-2">Tanlangan mezonlar bo‘yicha mahsulot topilmadi</p>
+                        <p class="text-sm text-muted mb-6">Boshqa kategoriya yoki teri turini tanlab ko‘ring.</p>
+                        <button onclick="resetFilters()" class="gold-gradient text-white px-6 py-3 text-xs uppercase tracking-widest">Barcha mahsulotlarni ko‘rsatish</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = list.map(p => `
+                <div class="group bg-white border border-beige-200 flex flex-col justify-between transition hover:shadow-lg hover:border-gold-400/60">
+                    <div>
+                        <div class="relative aspect-[4/5] bg-beige-100 overflow-hidden">
+                            ${p.badge ? `<span class="absolute top-3 left-3 bg-gold-500 text-white text-[10px] uppercase tracking-widest px-2.5 py-1 z-10">${p.badge}</span>` : ''}
+                            <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-center text-[11px] text-gold-600 uppercase tracking-wider mb-1.5">
+                                <span>${p.categoryLabel}</span>
+                            </div>
+                            <h3 class="font-serif text-2xl font-semibold text-charcoal mb-2">
+                                <a href="product.html" class="hover:text-gold-600 transition">${p.name}</a>
+                            </h3>
+                            <p class="text-xs text-muted mb-3"><strong class="text-charcoal font-medium">Teri turi:</strong> ${p.skinLabel}</p>
+                            <p class="text-xs text-charcoal/80 leading-relaxed mb-3">
+                                <strong class="text-charcoal font-medium">Vazifasi:</strong> ${p.purpose}
+                            </p>
+                            <div class="bg-beige-50 p-3 border border-beige-200/70">
+                                <p class="text-[11px] text-muted leading-relaxed">
+                                    <strong class="text-gold-600 uppercase tracking-wider">Faol tarkibi:</strong> ${p.ingredients}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 py-4 bg-beige-50/50 border-t border-beige-200 flex items-center justify-between">
+                        <span class="font-semibold text-base text-charcoal">${p.price.toLocaleString('uz-UZ')} so‘m</span>
+                        <div class="flex items-center space-x-3">
+                            <a href="product.html" class="text-xs text-muted hover:text-charcoal underline">Batafsil</a>
+                            <button onclick="addToCart('${p.name}', ${p.price})" class="gold-gradient text-white px-4 py-2 text-xs uppercase tracking-wider font-medium hover:opacity-90 transition">
+                                + Savatchaga
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function applyFilters() {
+            const cat = document.getElementById('filter-category').value;
+            const skin = document.getElementById('filter-skin').value;
+
+            const filtered = products.filter(p => {
+                const matchCat = (cat === 'all') || (p.category === cat);
+                const matchSkin = (skin === 'all') || p.skinTypes.includes(skin);
+                return matchCat && matchSkin;
+            });
+
+            renderProducts(filtered);
+        }
+
+        function resetFilters() {
+            document.getElementById('filter-category').value = 'all';
+            document.getElementById('filter-skin').value = 'all';
+            renderProducts(products);
+        }
+
+        // Savatcha mantiqi (index.html bilan bir xil localStorage ishlatadi)
+        let cart = JSON.parse(localStorage.getItem('aurelia_cart')) || [];
+
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count');
+            const itemsEl = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            countEl.textContent = totalItems;
+
+            if (cart.length === 0) {
+                itemsEl.innerHTML = '<p class="text-sm text-muted text-center py-10">Savatchangiz hozircha bo‘sh.</p>';
+                totalEl.textContent = '0 so‘m';
+                return;
+            }
+
+            let totalPrice = 0;
+            itemsEl.innerHTML = cart.map((item, index) => {
+                totalPrice += item.price * item.qty;
+                return `
+                    <div class="flex items-center justify-between bg-white p-3.5 border border-beige-200">
+                        <div>
+                            <h4 class="font-serif font-semibold text-base text-charcoal">${item.name}</h4>
+                            <p class="text-xs text-muted">${item.price.toLocaleString('uz-UZ')} so‘m x ${item.qty}</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="changeQty(${index}, -1)" class="w-6 h-6 border border-beige-300 text-xs hover:bg-beige-100">-</button>
+                            <span class="text-xs font-medium">${item.qty}</span>
+                            <button onclick="changeQty(${index}, 1)" class="w-6 h-6 border border-beige-300 text-xs hover:bg-beige-100">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = totalPrice.toLocaleString('uz-UZ') + ' so‘m';
+            localStorage.setItem('aurelia_cart', JSON.stringify(cart));
+        }
+
+        function addToCart(name, price) {
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ name, price, qty: 1 });
+            }
+            updateCartUI();
+            toggleCart(true);
+        }
+
+        function changeQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function toggleCart(forceOpen = false) {
+            const drawer = document.getElementById('cart-drawer');
+            if (forceOpen) {
+                drawer.classList.remove('hidden');
+            } else {
+                drawer.classList.toggle('hidden');
+            }
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert("Savatchangiz bo‘sh!");
+                return;
+            }
+            alert("Buyurtmangiz qabul qilindi! Operatorimiz tez orada siz bilan bog‘lanadi.");
+            cart = [];
+            localStorage.removeItem('aurelia_cart');
+            updateCartUI();
+            toggleCart();
+        }
+
+        // Boshlang'ich yuklash
+        renderProducts(products);
+        updateCartUI();
+    </script>
+</body>
+</html>
